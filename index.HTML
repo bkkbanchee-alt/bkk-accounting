@@ -1,0 +1,3082 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promthong — TikTok Accounting</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   CLEAN PROFESSIONAL THEME — BKK Accounting System
+   White sidebar + white content, gold accent — SMEMove style
+================================================================ */
+:root {
+  --gold:         #B8860B;
+  --gold-light:   #D4A017;
+  --gold-dim:     #8B6508;
+  --gold-bg:      #FFFBF0;
+  --gold-border:  #E8C84A;
+
+  --bg:           #F0F2F5;
+  --surface:      #FFFFFF;
+  --surface2:     #F8F9FA;
+  --surface3:     #F0F2F4;
+  --card-bg:      #FFFFFF;
+  --sidebar-bg:   #FFFFFF;
+  --sidebar-border: #E8E8EC;
+  --hover-bg:     #F5F0E8;
+
+  --text1:        #1A1812;
+  --text2:        #4A4535;
+  --text3:        #8A8270;
+  --text-muted:   #B0A898;
+
+  --border:       #E8E4DA;
+  --border2:      #D4CEBC;
+
+  --danger:       #C0392B;
+  --danger-bg:    #FEF5F5;
+  --danger-border:#F5C6C6;
+  --success:      #1A7A3C;
+  --success-bg:   #F0FAF4;
+  --success-border:#A8D9B8;
+  --warning:      #8A5A00;
+  --warning-bg:   #FFFBF0;
+  --warning-border:#E8C84A;
+  --info:         #1A5A8A;
+  --info-bg:      #F0F6FD;
+  --info-border:  #A8C8E8;
+
+  --font: 'IBM Plex Sans Thai', 'Inter', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow:    0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text1);
+  font-size: 15px;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--surface2); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  width: 220px;
+  background: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-right: 1px solid var(--sidebar-border);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.logo {
+  padding: 18px 16px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--sidebar-border);
+  flex-shrink: 0;
+}
+
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  background: var(--gold);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.logo-text { flex: 1; min-width: 0; }
+.logo-name { font-size: 13px; font-weight: 700; color: var(--text1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.logo-sub { font-size: 10px; color: var(--text3); margin-top: 1px; }
+
+.nav-group { padding: 8px 0 4px; }
+
+.nav-label {
+  padding: 6px 16px 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.nav-item {
+  padding: 8px 12px 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.12s;
+  border-left: 3px solid transparent;
+  border-radius: 0;
+  margin: 0;
+}
+
+.nav-item:hover {
+  color: var(--gold-dim);
+  background: var(--hover-bg);
+}
+
+.nav-item.active {
+  color: var(--gold-dim);
+  background: var(--gold-bg);
+  border-left-color: var(--gold);
+  font-weight: 600;
+}
+
+.nav-icon { width: 16px; height: 16px; opacity: 0.5; flex-shrink: 0; transition: opacity 0.12s; }
+.nav-item:hover .nav-icon { opacity: 0.75; }
+.nav-item.active .nav-icon { opacity: 1; color: var(--gold-dim); }
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 12px 16px;
+  border-top: 1px solid var(--sidebar-border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.sidebar-user-name { font-size: 13px; color: var(--text1); font-weight: 600; }
+.sidebar-user-role { font-size: 11px; color: var(--text3); }
+
+/* ─── MAIN ─── */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+.topbar {
+  background: var(--surface);
+  height: 54px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.topbar-left { display: flex; align-items: center; gap: 10px; }
+
+.topbar-icon {
+  width: 28px;
+  height: 28px;
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-title { font-size: 16px; font-weight: 600; color: var(--text1); }
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+
+.topbar-badge {
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-border);
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold-dim);
+}
+
+.content { flex: 1; overflow-y: auto; padding: 20px 24px; }
+
+/* ─── SECTIONS ─── */
+.section { display: none; }
+.section.active { display: block; }
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+}
+
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title-icon {
+  width: 26px;
+  height: 26px;
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.card-meta { font-size: 13px; color: var(--text3); }
+.card-body { padding: 20px; }
+
+/* ─── TOOLBAR ─── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: var(--surface2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.search-wrap { position: relative; flex: 1; min-width: 200px; }
+.search-wrap::before {
+  content: '';
+  position: absolute;
+  left: 11px; top: 50%;
+  transform: translateY(-50%);
+  width: 14px; height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%238A8270' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") center/contain no-repeat;
+  pointer-events: none;
+}
+.search-wrap input {
+  width: 100%;
+  padding: 8px 12px 8px 32px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: var(--font);
+  outline: none;
+  background: var(--surface);
+  color: var(--text1);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.search-wrap input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,134,11,0.1); }
+.search-wrap input::placeholder { color: var(--text3); }
+
+input[type=date], select {
+  padding: 8px 11px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: var(--font);
+  outline: none;
+  background: var(--surface);
+  color: var(--text1);
+  transition: border-color 0.15s;
+}
+input[type=date]:focus, select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,134,11,0.1); }
+
+.sep { color: var(--text3); font-size: 13px; }
+
+/* ─── BUTTONS ─── */
+.btn {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font);
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--text1);
+  color: #FFFFFF;
+  border-color: var(--text1);
+}
+.btn-primary:hover { background: #2A2820; }
+
+.btn-gold {
+  background: var(--gold);
+  color: #FFFFFF;
+  border-color: var(--gold-dim);
+  font-weight: 600;
+}
+.btn-gold:hover { background: var(--gold-light); box-shadow: 0 2px 8px rgba(184,134,11,0.25); }
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--text2);
+  border-color: var(--border2);
+}
+.btn-outline:hover { background: var(--gold-bg); border-color: var(--gold-border); color: var(--gold-dim); }
+
+.btn-danger { background: var(--danger); color: white; border-color: #A52820; }
+.btn-danger:hover { background: #A52820; }
+.btn-success { background: var(--success); color: white; border-color: #145A2E; }
+.btn-success:hover { background: #145A2E; }
+
+.btn-sm { padding: 6px 12px; font-size: 13px; }
+.btn-xs { padding: 3px 9px; font-size: 12px; }
+
+/* ─── TABLE ─── */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+
+thead th {
+  background: var(--surface2);
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+  color: var(--text2);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text1);
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: var(--gold-bg); }
+
+.row-no { color: var(--text3); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.order-link {
+  color: var(--gold-dim);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  font-family: var(--mono);
+  letter-spacing: 0.2px;
+}
+.order-link:hover { text-decoration: underline; color: var(--gold); }
+
+.num-cell { text-align: right; font-family: var(--mono); font-size: 14px; }
+.num-pos { color: var(--success); }
+.num-neg { color: var(--danger); }
+.num-gold { color: var(--gold-dim); font-weight: 600; }
+
+/* ─── BADGES ─── */
+.badge { display: inline-flex; align-items: center; gap: 3px; padding: 3px 9px; border-radius: 20px; font-size: 11.5px; font-weight: 600; }
+.badge-success { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+.badge-danger  { background: var(--danger-bg);  color: var(--danger);  border: 1px solid var(--danger-border); }
+.badge-warning { background: var(--warning-bg); color: var(--warning); border: 1px solid var(--warning-border); }
+.badge-secondary { background: var(--surface2); color: var(--text3); border: 1px solid var(--border); }
+.badge-info { background: var(--info-bg); color: var(--info); border: 1px solid var(--info-border); }
+.badge-gold { background: var(--gold-bg); color: var(--gold-dim); border: 1px solid var(--gold-border); }
+
+/* ─── PAGINATION ─── */
+.pagination { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.page-info { font-size: 13px; color: var(--text3); }
+.page-btns { display: flex; gap: 3px; }
+.page-btns button { padding: 6px 11px; border: 1px solid var(--border2); border-radius: var(--radius-sm); cursor: pointer; background: var(--surface); font-size: 13px; color: var(--text2); font-family: var(--font); transition: all 0.12s; }
+.page-btns button:hover { background: var(--gold-bg); border-color: var(--gold-border); color: var(--gold-dim); }
+.page-btns button.active { background: var(--text1); color: #FFFFFF; border-color: var(--text1); font-weight: 600; }
+.page-btns button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* ─── STATUS BOXES ─── */
+.status-box { display: none; padding: 11px 14px; border-radius: var(--radius-sm); font-size: 14px; margin-top: 12px; border: 1px solid transparent; }
+.status-success { background: var(--success-bg); color: var(--success); border-color: var(--success-border); display:block; }
+.status-error   { background: var(--danger-bg);  color: var(--danger);  border-color: var(--danger-border); display:block; }
+.status-loading { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-border); display:block; }
+
+/* ─── FORMS ─── */
+.form-group { margin-bottom: 16px; }
+.form-label { display: block; font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 6px; letter-spacing: 0.1px; }
+.form-input { width: 100%; padding: 9px 13px; border: 1px solid var(--border2); border-radius: var(--radius-sm); font-size: 14px; font-family: var(--font); outline: none; background: var(--surface); color: var(--text1); transition: border-color 0.15s, box-shadow 0.15s; }
+.form-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184,134,11,0.1); }
+.form-input::placeholder { color: var(--text3); }
+
+/* ─── MODAL ─── */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 1000; align-items: center; justify-content: center; backdrop-filter: blur(2px); }
+.modal-overlay.show { display: flex; }
+.modal { background: var(--surface); border-radius: var(--radius-xl); width: 700px; max-height: 88vh; overflow-y: auto; box-shadow: var(--shadow-md); border: 1px solid var(--border); }
+.modal-header { padding: 18px 24px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; position: sticky; top: 0; background: var(--surface); z-index: 1; }
+.modal-order-id { font-size: 15px; font-weight: 600; color: var(--text1); font-family: var(--mono); }
+.modal-close { background: var(--surface2); border: 1px solid var(--border); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 14px; color: var(--text3); display: flex; align-items: center; justify-content: center; transition: all 0.12s; }
+.modal-close:hover { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+.modal-body { padding: 20px 24px; }
+.modal-footer { padding: 14px 24px; border-top: 1px solid var(--border); display: flex; gap: 8px; justify-content: flex-end; position: sticky; bottom: 0; background: var(--surface); }
+
+/* ─── INFO GRID ─── */
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+.info-item { background: var(--surface2); border: 1px solid var(--border); padding: 11px 14px; border-radius: var(--radius-sm); }
+.info-label { font-size: 11px; color: var(--text3); margin-bottom: 4px; font-weight: 600; letter-spacing: 0.3px; text-transform: uppercase; }
+.info-value { font-size: 14px; font-weight: 500; color: var(--text1); }
+.info-input { width: 100%; border: 1px solid var(--border2); border-radius: 4px; padding: 5px 9px; font-size: 14px; font-family: var(--font); outline: none; background: var(--surface); color: var(--text1); }
+.info-input:focus { border-color: var(--gold); }
+
+.section-label { font-size: 11px; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+
+/* ─── ITEMS TABLE ─── */
+.items-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 14px; }
+.items-table th { background: var(--surface2); padding: 8px 10px; text-align: left; font-size: 11px; color: var(--text3); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid var(--border); }
+.items-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.items-table input { width: 100%; border: 1px solid var(--border2); border-radius: 4px; padding: 5px 8px; font-size: 14px; font-family: var(--font); outline: none; background: var(--surface); color: var(--text1); }
+.items-table input:focus { border-color: var(--gold); }
+
+.add-row-btn { display: inline-flex; align-items: center; gap: 5px; color: var(--gold-dim); cursor: pointer; font-size: 13px; font-weight: 600; padding: 5px 0; transition: color 0.12s; }
+.add-row-btn:hover { color: var(--gold); }
+
+/* ─── SUMMARY BOX ─── */
+.summary-box { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 18px; margin-top: 14px; }
+.summary-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; font-size: 14px; color: var(--text2); }
+.summary-row.total { font-size: 16px; font-weight: 700; color: var(--text1); border-top: 2px solid var(--border); margin-top: 8px; padding-top: 10px; }
+.summary-row.highlight { color: var(--gold-dim); font-weight: 600; background: var(--gold-bg); padding: 8px 10px; border-radius: var(--radius-sm); margin-top: 6px; border: 1px solid var(--gold-border); }
+.summary-input { width: 110px; text-align: right; border: 1px solid var(--border2); border-radius: 4px; padding: 4px 8px; font-size: 14px; font-family: var(--mono); outline: none; background: var(--surface); color: var(--text1); }
+.summary-input:focus { border-color: var(--gold); }
+.summary-num { font-family: var(--mono); }
+
+/* ─── LOADING / EMPTY ─── */
+.loading { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 44px 20px; color: var(--text3); font-size: 14px; }
+.loading::before { content: ''; width: 18px; height: 18px; border: 2px solid var(--border2); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.8s linear infinite; flex-shrink: 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 44px 20px; color: var(--text3); font-size: 14px; gap: 8px; }
+
+/* ─── REPORT ─── */
+.report-company-header { text-align: center; padding: 18px; border-bottom: 2px solid var(--text1); margin-bottom: 18px; }
+.report-company-name { font-size: 16px; font-weight: 700; color: var(--text1); }
+.report-company-en { font-size: 14px; color: var(--text2); margin-top: 2px; }
+.report-address { font-size: 13px; color: var(--text3); margin-top: 3px; }
+.report-title { font-size: 15px; font-weight: 700; color: var(--text1); margin-top: 10px; }
+.report-period { font-size: 13px; color: var(--text2); margin-top: 3px; }
+.report-type-group, .report-group-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ─── SETTINGS ─── */
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+textarea.form-input { resize: vertical; min-height: 80px; }
+.checkbox-wrap { display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; }
+.checkbox-wrap input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--gold); cursor: pointer; }
+.checkbox-label { font-size: 14px; color: var(--text2); font-weight: 500; }
+
+/* ─── UPLOAD ZONE ─── */
+.upload-zone { background: var(--surface2); border: 2px dashed var(--border2); border-radius: var(--radius-md); padding: 24px 20px; margin-bottom: 18px; transition: all 0.15s; }
+.upload-zone:hover { border-color: var(--gold-border); background: var(--gold-bg); }
+.upload-zone-title { font-size: 14px; font-weight: 600; color: var(--text2); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.upload-zone-icon { font-size: 17px; }
+
+/* ─── STAT CARDS ─── */
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 18px; box-shadow: var(--shadow-sm); }
+.stat-card-label { font-size: 11px; color: var(--text3); font-weight: 600; letter-spacing: 0.3px; text-transform: uppercase; margin-bottom: 6px; }
+.stat-card-val { font-size: 22px; font-weight: 700; color: var(--text1); font-family: var(--mono); letter-spacing: -0.5px; }
+
+@media print {
+  .sidebar, .topbar, .toolbar, .card-header .btn, #report-type-btns, #report-group-btns, input[type=date], .btn { display: none !important; }
+  body { overflow: auto; }
+  .main { overflow: auto; }
+  .content { overflow: visible; }
+}
+</style>
+</head>
+<body>
+
+<!-- COMPANY SELECTOR -->
+<div id="company-screen" style="display:flex;position:fixed;inset:0;z-index:9999;background:var(--surface);align-items:center;justify-content:center;">
+  <div style="width:100%;max-width:560px;padding:20px;">
+    <div style="text-align:center;margin-bottom:32px;">
+      <div style="width:56px;height:56px;background:var(--gold);border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:var(--dark2);margin-bottom:16px;">PT</div>
+      <div style="font-size:22px;font-weight:700;color:var(--text1);letter-spacing:-0.3px;">BKK Accounting</div>
+      <div style="font-size:14px;color:var(--text3);margin-top:4px;">กรุณาเลือกกิจการที่ต้องการจัดการ</div>
+    </div>
+    <div id="company-list" style="margin-bottom:16px;"><div class="loading">กำลังโหลด</div></div>
+    <button class="btn btn-gold" style="width:100%;padding:12px;justify-content:center;font-size:15px;" onclick="showCreateCompany()">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      สร้างกิจการใหม่
+    </button>
+  </div>
+</div>
+
+<!-- CREATE COMPANY MODAL -->
+<div id="create-company-modal" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(15,14,11,0.55);align-items:center;justify-content:center;backdrop-filter:blur(2px);">
+  <div style="background:white;border-radius:var(--radius-lg);width:560px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-md);border:1px solid var(--border);">
+    <div style="padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:white;z-index:1;">
+      <div style="font-size:16px;font-weight:700;color:var(--text1);">+ สร้างกิจการใหม่</div>
+      <button onclick="hideCreateCompany()" style="background:var(--surface);border:1px solid var(--border);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:14px;color:var(--text3);display:flex;align-items:center;justify-content:center;">X</button>
+    </div>
+    <div style="padding:24px;">
+      <div style="background:var(--info-bg);border:1px solid #A8C8E8;border-radius:var(--radius-sm);padding:10px 14px;font-size:13px;color:var(--info);margin-bottom:20px;">
+        เลขประจำตัวผู้เสียภาษีจะใช้เป็นรหัสกิจการ ไม่สามารถเปลี่ยนแปลงได้ภายหลัง
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div class="form-group" style="grid-column:1/-1;margin:0;">
+          <label class="form-label">เลขประจำตัวผู้เสียภาษี *</label>
+          <input type="text" id="new-tax-id" class="form-input" placeholder="เช่น 0105562073527" maxlength="13">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="form-label">ชื่อบริษัท (ไทย) *</label>
+          <input type="text" id="new-name-th" class="form-input" placeholder="บริษัท ... จำกัด">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="form-label">ชื่อบริษัท (อังกฤษ)</label>
+          <input type="text" id="new-name-en" class="form-input" placeholder="... CO., LTD.">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="form-label">ชื่อสาขา</label>
+          <input type="text" id="new-branch-name" class="form-input" placeholder="สำนักงานใหญ่">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="form-label">รหัสสาขา</label>
+          <input type="text" id="new-branch-code" class="form-input" placeholder="0000">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="form-label">เบอร์โทรศัพท์</label>
+          <input type="text" id="new-phone" class="form-input" placeholder="02-xxx-xxxx">
+        </div>
+        <div class="form-group" style="margin:0;">
+          <label class="form-label">อีเมล</label>
+          <input type="text" id="new-email" class="form-input" placeholder="info@company.com">
+        </div>
+        <div class="form-group" style="grid-column:1/-1;margin:0;">
+          <label class="form-label">ที่อยู่</label>
+          <textarea id="new-address" class="form-input" rows="2" placeholder="ที่อยู่บริษัท"></textarea>
+        </div>
+        <div class="form-group" style="grid-column:1/-1;margin:0;">
+          <label class="checkbox-wrap">
+            <input type="checkbox" id="new-is-vat" checked>
+            <span class="checkbox-label">จดทะเบียนภาษีมูลค่าเพิ่ม (VAT)</span>
+          </label>
+        </div>
+      </div>
+      <div id="create-company-error" style="display:none;margin-top:14px;padding:10px 14px;background:var(--danger-bg);border:1px solid #F0B8B8;border-radius:var(--radius-sm);font-size:13px;color:var(--danger);"></div>
+      <div style="display:flex;gap:10px;margin-top:20px;justify-content:flex-end;">
+        <button class="btn btn-outline" onclick="hideCreateCompany()">ยกเลิก</button>
+        <button class="btn btn-gold" onclick="createCompany()" id="create-btn">สร้างกิจการ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="app-sidebar" style="display:none;">
+  <div class="logo">
+    <div class="logo-mark">PT</div>
+    <div class="logo-text">
+      <div class="logo-name">Promthong</div>
+      <div class="logo-sub">TikTok Accounting</div>
+    </div>
+  </div>
+
+  <!-- 📥 นำเข้าข้อมูล -->
+  <div class="nav-group">
+    <div class="nav-label">📥 นำเข้าข้อมูล</div>
+    <div class="nav-item active" onclick="showSection('upload',this)">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      นำเข้าคำสั่งซื้อ
+    </div>
+    <div class="nav-item" onclick="showSection('payment',this)">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      นำเข้า Settlement
+    </div>
+    <div class="nav-item" onclick="showSection('reconcile',this)">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+      Earnings/Withdrawal
+    </div>
+    <div class="nav-item" style="opacity:0.45;cursor:not-allowed;">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      ค่าใช้จ่าย
+    </div>
+  </div>
+
+  <!-- 📊 ระบบประมวลผล -->
+  <div class="nav-group">
+    <div class="nav-label">📊 ประมวลผล</div>
+    <div class="nav-item" onclick="showSection('orders',this)">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      คำสั่งซื้อ
+    </div>
+    <div class="nav-item" onclick="showSection('receivable',this)">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      ลูกหนี้
+    </div>
+    <div class="nav-item" onclick="showSection('return',this)">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+      คืนสินค้า
+    </div>
+    <div class="nav-item" onclick="showSection('settlement-list',this)">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      รายการรับชำระเงิน
+    </div>
+    <div class="nav-item" style="opacity:0.45;cursor:not-allowed;">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      ค่าใช้จ่าย
+    </div>
+  </div>
+
+  <!-- 🔍 ระบบกระทบยอด -->
+  <div class="nav-group">
+    <div class="nav-label">🔍 กระทบยอด</div>
+    <div class="nav-item" onclick="showSection('recvrecon',this)">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+      กระทบยอดชำระ
+    </div>
+    <div class="nav-item" onclick="showSection('arrecon',this)">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+      กระทบยอดลูกหนี้
+    </div>
+    <div class="nav-item" onclick="showSection('reconciliation',this)">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Reconciliation
+    </div>
+  </div>
+
+  <!-- 📋 ระบบรายงาน -->
+  <div class="nav-group">
+    <div class="nav-label">📋 รายงาน</div>
+    <div class="nav-item" style="opacity:0.45;cursor:not-allowed;">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      Dashboard
+    </div>
+    <div class="nav-item" onclick="showSection('report',this)">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      รายงานคำสั่งซื้อ
+    </div>
+    <div class="nav-item" onclick="showSection('settlement-report',this)">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+      Settlement Report
+    </div>
+  <div class="nav-item" onclick="showSection('arbalance',this)">
+  <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+  ลูกหนี้คงเหลือ
+</div>
+    <div class="nav-item" style="opacity:0.45;cursor:not-allowed;">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      รายงาน VAT
+    </div>
+    <div class="nav-item" onclick="showSection('dailyrecon',this)">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
+      รายงานกระทบยอดรายวัน
+    </div>
+  </div>
+
+  <!-- 🧾 บัญชี / ภาษี / เอกสาร -->
+  <div class="nav-group">
+    <div class="nav-label">🧾 บัญชี / ภาษี</div>
+    <div class="nav-item" onclick="showSection('tax',this)">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      ระบบภาษี
+    </div>
+    <div class="nav-item" style="opacity:0.45;cursor:not-allowed;">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      ระบบบัญชี
+    </div>
+    <div class="nav-item" style="opacity:0.45;cursor:not-allowed;">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      ระบบเอกสาร
+    </div>
+    <!-- ⚙️ ตั้งค่า -->
+  <div class="nav-group">
+    <div class="nav-label">⚙️ ตั้งค่า</div>
+    <div class="nav-item" onclick="showSection('settings',this)">
+      <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      ตั้งค่าบริษัท
+    </div>
+  </div>
+  </div>
+
+  
+ <div class="sidebar-footer">
+    <div class="avatar">P</div>
+    <div>
+      <div class="sidebar-user-name">Admin</div>
+      <div class="sidebar-user-role">Promthong Shop</div>
+    </div>
+    <button onclick="switchCompany()" style="margin-left:auto;background:none;border:1px solid var(--border);border-radius:var(--radius-sm);padding:5px 8px;cursor:pointer;color:var(--text3);font-size:11px;" title="เปลี่ยนบริษัท">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+    </button>
+  </div>
+</div>
+<!-- MAIN -->
+<div class="main" id="app-main" style="display:none;">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-icon" id="topbar-icon">
+        <svg width="16" height="16" fill="none" stroke="var(--gold-dim)" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </div>
+      <div class="page-title" id="page-title">อัปโหลดข้อมูล</div>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-badge">TikTok Shop</span>
+      <div class="avatar" style="width:34px;height:34px;font-size:13px;">P</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- UPLOAD -->
+    <div id="section-upload" class="section active">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <div class="card-title-icon">📤</div>
+            อัปโหลดข้อมูลคำสั่งซื้อ
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="upload-zone">
+            <div class="upload-zone-title"><span class="upload-zone-icon">📋</span> ข้อมูล Google Sheets</div>
+            <div class="settings-grid">
+              <div class="form-group">
+                <label class="form-label">Sheet ID</label>
+                <input type="text" id="sheetId" class="form-input" placeholder="วาง Sheet ID จาก Google Sheets">
+              </div>
+              <div class="form-group">
+                <label class="form-label">เดือน/ปี</label>
+                <input type="text" id="monthYear" class="form-input" placeholder="เช่น 03/2026" style="max-width:200px">
+              </div>
+            </div>
+            <button class="btn btn-gold" onclick="uploadData()" style="padding:10px 28px;">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              อัปโหลดเข้าฐานข้อมูล
+            </button>
+          </div>
+          <div id="upload-status" class="status-box"></div>
+          <!-- Upload Log -->
+          <div id="orders-upload-log" style="margin-top:20px;display:none;">
+            <div class="section-label">ประวัติการอัปโหลดคำสั่งซื้อ</div>
+            <div id="orders-log-list"></div>
+          </div>
+          <div id="upload-summary" style="display:none;margin-top:18px;">
+            <div class="section-label">สรุปยอดที่อัปโหลด</div>
+            <div class="stat-grid" style="grid-template-columns:repeat(4,1fr);">
+              <div class="stat-card">
+                <div class="stat-card-label">จำนวนแถว</div>
+                <div class="stat-card-val" id="up-rows">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-label">จำนวน Order</div>
+                <div class="stat-card-val" id="up-orders">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-label">Order Amount</div>
+                <div class="stat-card-val" id="up-order-amount" style="color:var(--gold-dim)">—</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-label">Order Refund</div>
+                <div class="stat-card-val" id="up-refund" style="color:var(--danger)">—</div>
+              </div>
+            </div>
+            <table class="items-table" style="margin-top:12px;" id="upload-summary-table"></table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ORDERS -->
+    <div id="section-orders" class="section">
+      <div class="stat-grid" id="orders-stats" style="grid-template-columns:repeat(5,1fr);display:none;">
+        <div class="stat-card">
+          <div class="stat-card-label">จำนวนออเดอร์</div>
+          <div class="stat-card-val" id="stat-order-count">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">ยอดขายรวม (ก่อน VAT)</div>
+          <div class="stat-card-val" id="stat-ex-vat">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">VAT</div>
+          <div class="stat-card-val" id="stat-vat">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">ลูกหนี้รวม</div>
+          <div class="stat-card-val" id="stat-receivable" style="color:var(--gold-dim)">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">ยกเลิก / คืนสินค้า</div>
+          <div class="stat-card-val" id="stat-cancel" style="color:var(--danger)">—</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <div class="card-title-icon">🛒</div>
+            รายการคำสั่งซื้อทั้งหมด
+          </div>
+          <span class="card-meta" id="orders-count"></span>
+        </div>
+        <div class="card-body">
+          <div class="toolbar">
+            <div class="search-wrap">
+              <input type="text" id="search-order" placeholder="ค้นหา Order ID หรือ SKU..." onkeydown="if(event.key==='Enter')loadOrders(1)">
+            </div>
+            <input type="date" id="date-from">
+            <span class="sep">—</span>
+            <input type="date" id="date-to">
+            <button class="btn btn-primary btn-sm" onclick="loadOrders(1)">ค้นหา</button>
+            <button class="btn btn-outline btn-sm" onclick="clearSearch()">ล้างตัวกรอง</button>
+            <select id="page-limit" onchange="loadOrders(1)" style="margin-left:auto">
+              <option value="20">20 รายการ</option>
+              <option value="50">50 รายการ</option>
+              <option value="100">100 รายการ</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <div id="orders-table"><div class="empty">กดค้นหาเพื่อโหลดข้อมูล</div></div>
+          </div>
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECEIVABLE -->
+    <div id="section-receivable" class="section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><div class="card-title-icon">💰</div> ระบบลูกหนี้</div>
+          <span class="card-meta" id="ar-count"></span>
+        </div>
+        <div class="card-body">
+          <div class="toolbar">
+            <div class="search-wrap">
+              <input type="text" id="search-ar" placeholder="ค้นหา Order ID..." onkeydown="if(event.key==='Enter')loadAR(1)">
+            </div>
+            <input type="date" id="ar-date-from">
+            <span class="sep">—</span>
+            <input type="date" id="ar-date-to">
+            <button class="btn btn-primary btn-sm" onclick="loadAR(1)">ค้นหา</button>
+            <button class="btn btn-outline btn-sm" onclick="clearAR()">ล้างตัวกรอง</button>
+            <select id="ar-limit" onchange="loadAR(1)" style="margin-left:auto">
+              <option value="20">20 รายการ</option>
+              <option value="50">50 รายการ</option>
+              <option value="100">100 รายการ</option>
+            </select>
+          </div>
+          <div class="table-wrap"><div id="ar-table"><div class="empty">กดค้นหาเพื่อโหลดข้อมูล</div></div></div>
+          <div class="pagination" id="ar-pagination"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✅ FIX 3B: section-recvrecon แยกออกมาอยู่ระดับเดียวกับ section อื่น -->
+    <div id="section-recvrecon" class="section">
+      <div class="stat-grid" id="rr-stats" style="grid-template-columns:repeat(4,1fr);display:none;">
+        <div class="stat-card">
+          <div class="stat-card-label">Total Revenue (ระบบชำระ)</div>
+          <div class="stat-card-val" id="rr-total-revenue" style="color:var(--info)">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">ลูกหนี้ระบบขาย</div>
+          <div class="stat-card-val" id="rr-ar" style="color:var(--gold-dim)">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">ไม่รวมยกเลิก</div>
+          <div class="stat-card-val" id="rr-ex-cancel" style="color:var(--success)">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">ผลต่างขาย vs จ่าย</div>
+          <div class="stat-card-val" id="rr-diff" style="color:var(--danger)">—</div>
+        </div>
+      </div>
+      <div class="stat-grid" id="rr-stats2" style="grid-template-columns:repeat(4,1fr);display:none;margin-top:-6px;">
+        <div class="stat-card">
+          <div class="stat-card-label">เฉพาะยกเลิก</div>
+          <div class="stat-card-val" id="rr-cancel-only" style="color:var(--danger);font-size:18px">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">ยกเลิกแต่ได้เงิน</div>
+          <div class="stat-card-val" id="rr-cancel-paid" style="font-size:18px">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">ยอด Return/Refund</div>
+          <div class="stat-card-val" id="rr-return" style="color:var(--warning);font-size:18px">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-label">Return หักได้เงิน</div>
+          <div class="stat-card-val" id="rr-return-net" style="font-size:18px">—</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><div class="card-title-icon">📋</div> กระทบยอดรับชำระเงิน</div>
+          <span class="card-meta" id="rr-count"></span>
+        </div>
+        <div class="card-body">
+          <div class="toolbar">
+            <div class="search-wrap">
+              <input type="text" id="search-rr" placeholder="ค้นหา Order ID..." onkeydown="if(event.key==='Enter')loadRR(1)">
+            </div>
+            <input type="date" id="rr-date-from">
+            <span class="sep">—</span>
+            <input type="date" id="rr-date-to">
+            <button class="btn btn-primary btn-sm" onclick="loadRR(1)">ค้นหา</button>
+            <button class="btn btn-outline btn-sm" onclick="clearRR()">ล้างตัวกรอง</button>
+            <select id="rr-limit" onchange="loadRR(1)" style="margin-left:auto">
+              <option value="20">20 รายการ</option>
+              <option value="50">50 รายการ</option>
+              <option value="100">100 รายการ</option>
+            </select>
+          </div>
+          <div class="table-wrap"><div id="rr-table"><div class="empty">กดค้นหาเพื่อโหลดข้อมูล</div></div></div>
+          <div class="pagination" id="rr-pagination"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AR RECONCILE (กระทบยอดลูกหนี้) -->
+    <div id="section-arrecon" class="section">
+      <div class="stat-grid" id="arrecon-stats" style="grid-template-columns:repeat(4,1fr);display:none;">
+        <div class="stat-card"><div class="stat-card-label">ลูกหนี้รวมทั้งหมด</div><div class="stat-card-val" id="ars-ar-total" style="color:var(--gold-dim)">—</div></div>
+        <div class="stat-card"><div class="stat-card-label">ยอดที่ชำระแล้ว</div><div class="stat-card-val" id="ars-total-paid" style="color:var(--success)">—</div></div>
+        <div class="stat-card"><div class="stat-card-label">ยอดที่ยังไม่ชำระ</div><div class="stat-card-val" id="ars-unpaid" style="color:var(--danger)">—</div></div>
+        <div class="stat-card"><div class="stat-card-label">ยอดลูกหนี้คงเหลือ</div><div class="stat-card-val" id="ars-ar-remaining" style="color:var(--info)">—</div></div>
+      </div>
+      <div class="stat-grid" id="arrecon-stats2" style="grid-template-columns:repeat(3,1fr);display:none;margin-top:-6px;">
+        <div class="stat-card"><div class="stat-card-label">ยอดยกเลิกทั้งหมด</div><div class="stat-card-val" id="ars-cancel-total" style="color:var(--danger);font-size:18px">—</div></div>
+        <div class="stat-card"><div class="stat-card-label">ยอดยกเลิกที่ชำระแล้ว</div><div class="stat-card-val" id="ars-cancel-paid" style="font-size:18px">—</div></div>
+        <div class="stat-card"><div class="stat-card-label">ยอดยกเลิกที่ยังไม่ชำระ</div><div class="stat-card-val" id="ars-cancel-unpaid" style="color:var(--warning);font-size:18px">—</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><div class="card-title-icon">📊</div> กระทบยอดลูกหนี้ทั้งหมด</div>
+          <span class="card-meta" id="arrecon-count"></span>
+        </div>
+        <div class="card-body">
+          <div class="toolbar">
+            <div class="search-wrap"><input type="text" id="search-arrecon" placeholder="ค้นหา Order ID..." onkeydown="if(event.key==='Enter')loadARRecon(1)"></div>
+            <input type="date" id="arrecon-date-from"><span class="sep">—</span><input type="date" id="arrecon-date-to">
+            <button class="btn btn-primary btn-sm" onclick="loadARRecon(1)">ค้นหา</button>
+            <button class="btn btn-outline btn-sm" onclick="clearARRecon()">ล้างตัวกรอง</button>
+            <select id="arrecon-limit" onchange="loadARRecon(1)" style="margin-left:auto">
+              <option value="20">20 รายการ</option><option value="50">50 รายการ</option><option value="100">100 รายการ</option>
+            </select>
+          </div>
+          <div class="table-wrap"><div id="arrecon-table"><div class="empty">กดค้นหาเพื่อโหลดข้อมูล</div></div></div>
+          <div class="pagination" id="arrecon-pagination"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTLEMENT SUMMARY REPORT -->
+    <div id="section-settlement-report" class="section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><div class="card-title-icon">📋</div> Settlement Summary Report / รายงานสรุปการชำระเงิน</div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-success btn-sm" onclick="exportSettlementExcel()">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export Excel
+            </button>
+            <button class="btn btn-danger btn-sm" onclick="exportSettlementPDF()">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Export PDF
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="toolbar">
+            <input type="date" id="sr-date-from">
+            <span class="sep">—</span>
+            <input type="date" id="sr-date-to">
+            <button class="btn btn-primary btn-sm" onclick="loadSettlementReport()">ค้นหา</button>
+            <button class="btn btn-outline btn-sm" onclick="clearSR()">ล้าง</button>
+          </div>
+          <div id="sr-report-header" class="report-company-header" style="display:none;">
+            <div class="report-company-name" id="sr-company-th"></div>
+            <div class="report-company-en" id="sr-company-en"></div>
+            <div class="report-title">Settlement Summary Report / รายงานสรุปการชำระเงิน</div>
+            <div class="report-period" id="sr-period"></div>
+          </div>
+          <div class="table-wrap"><div id="sr-table"><div class="empty">เลือกช่วงวันที่แล้วกดค้นหา</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAYMENT: นำเข้า Settlement (อัปโหลดอย่างเดียว) -->
+    <div id="section-payment" class="section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><div class="card-title-icon">📤</div> นำเข้า Settlement</div>
+        </div>
+        <div class="card-body">
+          <div class="upload-zone">
+            <div class="upload-zone-title"><span class="upload-zone-icon">📋</span> ไฟล์ Settlement</div>
+            <div class="settings-grid">
+              <div class="form-group">
+                <label class="form-label">Sheet ID (ไฟล์ Settlement)</label>
+                <input type="text" id="settlementSheetId" class="form-input" placeholder="วาง Sheet ID ไฟล์ Settlement">
+              </div>
+              <div class="form-group">
+                <label class="form-label">เดือน/ปี</label>
+                <input type="text" id="settlementMonthYear" class="form-input" placeholder="เช่น 01/2026" style="max-width:200px">
+              </div>
+            </div>
+            <button class="btn btn-gold" onclick="uploadSettlement()" style="padding:10px 28px;">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              อัปโหลด Settlement
+            </button>
+            <div id="settlement-status" class="status-box"></div>
+          </div>
+          <div id="settlement-upload-log" style="margin-top:20px;display:none;">
+            <div class="section-label">ประวัติการอัปโหลด Settlement</div>
+            <div id="settlement-log-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTLEMENT LIST: รายการรับชำระเงิน (แยก section) -->
+    <div id="section-settlement-list" class="section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><div class="card-title-icon">💳</div> รายการรับชำระเงิน</div>
+          <span class="card-meta" id="settlement-count"></span>
+        </div>
+        <div class="card-body">
+          <div class="toolbar">
+            <div class="search-wrap">
+              <input type="text" id="search-settlement" placeholder="ค้นหา Order ID..." onkeydown="if(event.key==='Enter')loadSettlement(1)">
+            </div>
+            <input type="date" id="settlement-date-from">
+            <span class="sep">—</span>
+            <input type="date" id="settlement-date-to">
+            <button class="btn btn-primary btn-sm" onclick="loadSettlement(1)">ค้นหา</button>
+            <button class="btn btn-outline btn-sm" onclick="clearSettlementSearch()">ล้างตัวกรอง</button>
+            <select id="settlement-limit" onchange="loadSettlement(1)" style="margin-left:auto">
+              <option value="20">20 รายการ</option>
+              <option value="50">50 รายการ</option>
+              <option value="100">100 รายการ</option>
+            </select>
+          </div>
+          <div class="table-wrap"><div id="settlement-table"><div class="empty">กดค้นหาเพื่อโหลดข้อมูล</div></div></div>
+          <div class="pagination" id="settlement-pagination"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RETURN -->
+    <div id="section-return" class="section">
+      <div class="card"><div class="card-body"><div class="empty" style="flex-direction:column;gap:12px;">
+        <svg width="40" height="40" fill="none" stroke="var(--border2)" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        กำลังพัฒนา — Coming Soon
+      </div></div></div>
+    </div>
+
+    <!-- TAX -->
+    <div id="section-tax" class="section">
+      <div class="card"><div class="card-body"><div class="empty" style="flex-direction:column;gap:12px;">
+        <svg width="40" height="40" fill="none" stroke="var(--border2)" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        กำลังพัฒนา — Coming Soon
+      </div></div></div>
+    </div>
+
+    <!-- EARNINGS: นำเข้า Earnings/Withdrawal (อัปโหลดอย่างเดียว) -->
+    <div id="section-reconcile" class="section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><div class="card-title-icon">📤</div> นำเข้า Earnings/Withdrawal</div>
+        </div>
+        <div class="card-body">
+          <div class="upload-zone">
+            <div class="upload-zone-title"><span class="upload-zone-icon">📋</span> ไฟล์ Earnings</div>
+            <div class="settings-grid">
+              <div class="form-group">
+                <label class="form-label">Sheet ID (ไฟล์ Settlement เดิม)</label>
+                <input type="text" id="earningsSheetId" class="form-input" placeholder="วาง Sheet ID">
+              </div>
+              <div class="form-group">
+                <label class="form-label">เดือน/ปี</label>
+                <input type="text" id="earningsMonthYear" class="form-input" placeholder="เช่น 01/2026" style="max-width:200px">
+              </div>
+            </div>
+            <button class="btn btn-gold" onclick="uploadEarnings()" style="padding:10px 28px;">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              อัปโหลด Earnings
+            </button>
+            <div id="earnings-upload-status" class="status-box"></div>
+          </div>
+          <div id="earnings-upload-log" style="margin-top:20px;display:none;">
+            <div class="section-label">ประวัติการอัปโหลด Earnings</div>
+            <div id="earnings-log-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECONCILIATION: ตรวจสอบยอด (แยก section) -->
+    <div id="section-reconciliation" class="section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><div class="card-title-icon">🔍</div> ตรวจสอบยอด Reconciliation</div>
+          <span class="card-meta" id="reconcile-count"></span>
+        </div>
+        <div class="card-body">
+          <div class="toolbar">
+            <input type="date" id="reconcile-date-from">
+            <span class="sep">—</span>
+            <input type="date" id="reconcile-date-to">
+            <button class="btn btn-primary btn-sm" onclick="loadReconcile()">ตรวจสอบ</button>
+            <button class="btn btn-outline btn-sm" onclick="clearReconcile()">ล้าง</button>
+          </div>
+          <div class="table-wrap"><div id="reconcile-table"><div class="empty">กดตรวจสอบเพื่อโหลดข้อมูล</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REPORT -->
+    <div id="section-report" class="section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><div class="card-title-icon">📊</div> รายงานคำสั่งซื้อ TikTok</div>
+        </div>
+        <div class="card-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;">
+            <div class="form-group" style="margin:0">
+              <label class="form-label">วันที่เริ่ม</label>
+              <input type="date" id="report-date-from" style="width:100%">
+            </div>
+            <div class="form-group" style="margin:0">
+              <label class="form-label">ถึงวันที่</label>
+              <input type="date" id="report-date-to" style="width:100%">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">ประเภทรายงาน</label>
+            <div class="report-type-group" id="report-type-btns">
+              <button class="btn btn-primary btn-sm" onclick="setReportType('all',this)">รวมทั้งหมด</button>
+              <button class="btn btn-outline btn-sm" onclick="setReportType('cancel',this)">เฉพาะยกเลิก</button>
+              <button class="btn btn-outline btn-sm" onclick="setReportType('net',this)">สุทธิหลังหักยกเลิก</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">แสดงแบบ</label>
+            <div class="report-group-group" id="report-group-btns">
+              <button class="btn btn-primary btn-sm" onclick="setReportGroup('order',this)">รายออเดอร์</button>
+              <button class="btn btn-outline btn-sm" onclick="setReportGroup('date',this)">รายวัน</button>
+            </div>
+          </div>
+          <button class="btn btn-gold" onclick="loadReport()" style="padding:10px 28px;margin-top:4px;">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            ดูพรีวิว
+          </button>
+        </div>
+      </div>
+      <div class="card" id="report-preview-card" style="display:none;">
+        <div class="card-header">
+          <div class="card-title" id="report-preview-title">พรีวิวรายงาน</div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-success btn-sm" onclick="exportExcel()">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export Excel
+            </button>
+            <button class="btn btn-danger btn-sm" onclick="exportPDF()">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Export PDF
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="report-header" class="report-company-header">
+            <div class="report-company-name" id="rpt-company-th"></div>
+            <div class="report-company-en" id="rpt-company-en"></div>
+            <div class="report-address" id="rpt-address"></div>
+            <div class="report-address" id="rpt-contact"></div>
+            <div class="report-title" id="rpt-title"></div>
+            <div class="report-period" id="rpt-period"></div>
+          </div>
+          <div class="table-wrap" id="report-table"><div class="loading">กำลังโหลด</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAILY RECONCILE REPORT -->
+    <div id="section-dailyrecon" class="section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><div class="card-title-icon">📋</div> รายงานกระทบยอดรายวัน TikTok</div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-success btn-sm" onclick="exportDailyReconExcel()">Export Excel</button>
+            <button class="btn btn-danger btn-sm" onclick="exportDailyReconPDF()">Export PDF</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="toolbar">
+            <input type="date" id="dr-date-from">
+            <span class="sep">—</span>
+            <input type="date" id="dr-date-to">
+            <button class="btn btn-primary btn-sm" onclick="loadDailyRecon()">ค้นหา</button>
+            <button class="btn btn-outline btn-sm" onclick="clearDR()">ล้าง</button>
+          </div>
+          <div id="dr-table"><div class="empty">เลือกช่วงวันที่แล้วกดค้นหา</div></div>
+        </div>
+      </div>
+    </div>
+<!-- AR BALANCE -->
+<div id="section-arbalance" class="section">
+  <div class="stat-grid" id="arb-stats" style="grid-template-columns:repeat(4,1fr);display:none;">
+    <div class="stat-card"><div class="stat-card-label">ลูกหนี้รวมทั้งหมด</div><div class="stat-card-val" id="arb-total" style="color:var(--gold-dim)">—</div></div>
+    <div class="stat-card"><div class="stat-card-label">ยอดที่ชำระแล้ว</div><div class="stat-card-val" id="arb-paid" style="color:var(--success)">—</div></div>
+    <div class="stat-card"><div class="stat-card-label">ยอดที่ยังไม่ชำระ</div><div class="stat-card-val" id="arb-unpaid" style="color:var(--danger)">—</div></div>
+    <div class="stat-card"><div class="stat-card-label">ยอดลูกหนี้คงเหลือ</div><div class="stat-card-val" id="arb-remaining" style="color:var(--info)">—</div></div>
+  </div>
+  <div class="stat-grid" id="arb-stats2" style="grid-template-columns:repeat(3,1fr);display:none;margin-top:-6px;">
+    <div class="stat-card"><div class="stat-card-label">ยอดยกเลิกทั้งหมด</div><div class="stat-card-val" id="arb-cancel-total" style="color:var(--danger);font-size:18px">—</div></div>
+    <div class="stat-card"><div class="stat-card-label">ยอดยกเลิกที่ชำระแล้ว</div><div class="stat-card-val" id="arb-cancel-paid" style="font-size:18px">—</div></div>
+    <div class="stat-card"><div class="stat-card-label">ยอดยกเลิกที่ยังไม่ชำระ</div><div class="stat-card-val" id="arb-cancel-unpaid" style="color:var(--warning);font-size:18px">—</div></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title"><div class="card-title-icon">💰</div> ลูกหนี้คงเหลือ</div>
+      <span class="card-meta" id="arb-count"></span>
+    </div>
+    <div class="card-body">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <input type="text" id="search-arb" placeholder="ค้นหา Order ID..." onkeydown="if(event.key==='Enter')loadARBalance(1)">
+        </div>
+        <input type="date" id="arb-date-from">
+        <span class="sep">—</span>
+        <input type="date" id="arb-date-to">
+        <button class="btn btn-primary btn-sm" onclick="loadARBalance(1)">ค้นหา</button>
+        <button class="btn btn-outline btn-sm" onclick="clearARBalance()">ล้างตัวกรอง</button>
+        <select id="arb-limit" onchange="loadARBalance(1)" style="margin-left:auto">
+          <option value="20">20 รายการ</option>
+          <option value="50">50 รายการ</option>
+          <option value="100">100 รายการ</option>
+        </select>
+      </div>
+      <div class="table-wrap"><div id="arb-table"><div class="empty">เลือกช่วงวันที่แล้วกดค้นหา</div></div></div>
+      <div class="pagination" id="arb-pagination"></div>
+    </div>
+  </div>
+</div>
+    <!-- SETTINGS -->
+    <div id="section-settings" class="section">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><div class="card-title-icon">⚙️</div> ตั้งค่าข้อมูลบริษัท</div>
+          <button class="btn btn-gold btn-sm" onclick="saveSettings()">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            บันทึกการตั้งค่า
+          </button>
+        </div>
+        <div class="card-body" id="settings-body"><div class="loading">กำลังโหลด</div></div>
+      </div>
+    </div>
+    
+
+  </div><!-- /content -->
+
+<!-- ใบกำกับภาษีอย่างย่อ (hidden, for print) -->
+<div id="tax-invoice-print" style="display:none;">
+  <div id="tax-invoice-content" style="font-family:'IBM Plex Sans Thai',sans-serif;font-size:12px;width:72mm;margin:0 auto;padding:4mm;color:#000;">
+    <div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:6px;margin-bottom:6px;">
+      <div style="font-size:13px;font-weight:700;" id="ti-company-th"></div>
+      <div style="font-size:11px;" id="ti-branch"></div>
+      <div style="font-size:10px;margin-top:2px;" id="ti-address"></div>
+      <div style="font-size:10px;" id="ti-tax-id"></div>
+    </div>
+    <div style="text-align:center;font-size:12px;font-weight:700;margin-bottom:4px;">ใบกำกับภาษีอย่างย่อ</div>
+    <div style="font-size:10px;margin-bottom:6px;border-bottom:1px dashed #000;padding-bottom:6px;">
+      <div>เลขที่: <span id="ti-invoice-no"></span></div>
+      <div>พนักงานขาย: <span id="ti-staff"></span></div>
+      <div>วันที่: <span id="ti-date"></span></div>
+    </div>
+    <table style="width:100%;font-size:10px;border-collapse:collapse;margin-bottom:6px;">
+      <thead>
+        <tr style="border-bottom:1px solid #000;">
+          <th style="text-align:left;padding:2px 0;">รายการ</th>
+          <th style="text-align:center;width:20px;">จำนวน</th>
+          <th style="text-align:right;width:50px;">ราคา</th>
+          <th style="text-align:right;width:55px;">รวม</th>
+        </tr>
+      </thead>
+      <tbody id="ti-items"></tbody>
+    </table>
+    <div style="border-top:1px dashed #000;padding-top:6px;font-size:10px;">
+      <div style="display:flex;justify-content:space-between;"><span>รวมเป็นเงิน</span><span id="ti-subtotal"></span></div>
+      <div style="display:flex;justify-content:space-between;"><span>ค่าขนส่ง</span><span id="ti-shipping"></span></div>
+      <div style="display:flex;justify-content:space-between;"><span>ส่วนลด</span><span id="ti-discount"></span></div>
+      <div style="display:flex;justify-content:space-between;"><span>ภาษีมูลค่าเพิ่ม 7%</span><span id="ti-vat"></span></div>
+      <div style="display:flex;justify-content:space-between;"><span>ราคารวมภาษีมูลค่าเพิ่ม</span><span id="ti-exvat"></span></div>
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:12px;border-top:1px solid #000;margin-top:4px;padding-top:4px;">
+        <span>รวมทั้งสิ้น</span><span id="ti-total"></span>
+      </div>
+      <div style="text-align:center;margin-top:6px;font-size:10px;border:1px solid #000;padding:2px;">VAT INCLUDED</div>
+      <div style="text-align:center;margin-top:8px;font-size:9px;color:#555;">ขอบคุณที่ใช้บริการ</div>
+    </div>
+  </div>
+</div>
+</div><!-- /main -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-order-id" id="modal-order-id">รายละเอียด</div>
+        <div style="margin-top:6px;" id="modal-badge"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"><div class="loading">กำลังโหลด</div></div>
+    <div class="modal-footer" id="modal-footer">
+      <button class="btn btn-danger btn-sm" onclick="confirmDelete()">ลบออเดอร์</button>
+      <button class="btn btn-outline btn-sm" onclick="printTaxInvoice()">🖨️ ใบกำกับภาษี</button>
+      <button class="btn btn-outline btn-sm" onclick="closeModal()">ยกเลิก</button>
+      <button class="btn btn-gold btn-sm" onclick="saveOrder()">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var currentTaxId=null;
+var currentPage=1,totalPages=1,currentOrderId=null,currentOrderData=null;
+var settlementPage=1,settlementTotalPages=1;
+var reportType='all',reportGroup='order',reportData=null,companyData=null;
+var arPage=1,arTotalPages=1;
+
+// ✅ FIX 1: vvar → var  /  FIX 3D: เพิ่ม recvrecon ใน pageTitles
+var pageTitles={
+  upload:'อัปโหลดข้อมูล',orders:'คำสั่งซื้อ',receivable:'ลูกหนี้',
+  recvrecon:'กระทบยอดรับชำระเงิน',
+  'settlement-list':'รายการรับชำระเงิน',
+  'reconciliation':'Reconciliation',
+  arrecon:'กระทบยอดลูกหนี้',
+  'settlement-report':'Settlement Summary Report',
+  payment:'รับชำระเงิน',return:'คืนสินค้า',tax:'ระบบภาษี',
+  report:'รายงาน',settings:'ตั้งค่า',reconcile:'ตรวจสอบยอด',
+  'dailyrecon':'รายงานกระทบยอดรายวัน TikTok',
+'arbalance':'ลูกหนี้คงเหลือ'
+};
+
+function showSection(name,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(m=>m.classList.remove('active'));
+  document.getElementById('section-'+name).classList.add('active');
+  if(el) el.classList.add('active');
+  document.getElementById('page-title').textContent=pageTitles[name]||name;
+  if(name==='orders') loadOrders(1);
+  if(name==='settings') loadSettings();
+  if(name==='payment') loadSettlement(1);
+  if(name==='receivable') loadAR(1);
+  // ✅ FIX 3D: เพิ่ม trigger สำหรับ recvrecon
+  if(name==='recvrecon') loadRR(1);
+  if(name==='arrecon') loadARRecon(1);
+  if(name==='settlement-list') loadSettlement(1);
+  if(name==='reconciliation') { /* loadReconcile เมื่อกดปุ่ม */ }
+  if(name==='settlement-report') loadSettlementReport();
+  if(name==='upload') initUploadLogs();
+  if(name==='payment') loadUploadLog('settlement','settlement-upload-log','settlement-log-list');
+  if(name==='settlement-list') loadSettlement(1);
+  if(name==='reconcile') loadUploadLog('earnings','earnings-upload-log','earnings-log-list');
+}
+
+function getStatusBadge(status){
+  if(!status) return '<span class="badge badge-secondary">—</span>';
+  if(status.includes('จัดส่ง')||status.includes('เสร็จ')) return '<span class="badge badge-success">'+status+'</span>';
+  if(status.includes('ยกเลิก')||status.includes('Cancel')) return '<span class="badge badge-danger">'+status+'</span>';
+  if(status.includes('จะจัด')||status.includes('Pending')) return '<span class="badge badge-warning">'+status+'</span>';
+  return '<span class="badge badge-secondary">'+status+'</span>';
+}
+
+function fmt(n){
+  if(n===null||n===undefined||n==='') return '—';
+  return parseFloat(n).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+// UPLOAD
+function uploadData(){
+  var sheetId=document.getElementById('sheetId').value.trim();
+  var monthYear=document.getElementById('monthYear').value.trim();
+  if(!sheetId||!monthYear){showStatus('กรุณาใส่ข้อมูลให้ครบ','error');return;}
+  // เช็คซ้ำก่อน
+  google.script.run
+    .withSuccessHandler(function(logs){
+      var dup = logs.data && logs.data.find(function(l){ return l.month_year===monthYear && l.upload_type==='orders'; });
+      if(dup){
+        var d = new Date(dup.uploaded_at).toLocaleDateString('th-TH');
+        if(!confirm('เดือน '+monthYear+' อัปโหลดไปแล้วเมื่อ '+d+'\nแน่ใจจะอัปโหลดซ้ำอีกครั้งไหม?')) return;
+      }
+      doUploadOrders(sheetId, monthYear);
+    })
+    .withFailureHandler(function(){ doUploadOrders(sheetId, monthYear); })
+    .getUploadLogs({taxId: currentTaxId, uploadType: 'orders'});
+}
+function doUploadOrders(sheetId, monthYear){
+  showStatus('กำลังอัปโหลด... รอสักครู่','loading');
+  document.getElementById('upload-summary').style.display='none';
+  google.script.run
+    .withSuccessHandler(function(r){
+      if(r.success){
+        showStatus('อัปโหลดสำเร็จ: '+r.message,'success');
+        if(r.summary) renderUploadSummary(r.summary);
+        loadUploadLog('orders','orders-upload-log','orders-log-list');
+      } else {
+        showStatus('เกิดข้อผิดพลาด: '+r.message,'error');
+      }
+    })
+    .withFailureHandler(function(e){showStatus('เกิดข้อผิดพลาด: '+e.message,'error');})
+    .uploadToSupabase(sheetId,monthYear,currentTaxId);
+}
+
+function renderUploadSummary(s){
+  document.getElementById('up-rows').textContent=parseInt(s.total_rows).toLocaleString();
+  document.getElementById('up-orders').textContent=parseInt(s.unique_order_count).toLocaleString();
+  document.getElementById('up-order-amount').textContent=fmt(s.order_amount);
+  document.getElementById('up-refund').textContent=fmt(s.order_refund_amount);
+  var items=[
+    ['SKU Unit Original Price', s.sku_unit_original_price],
+    ['SKU Subtotal Before Discount', s.sku_subtotal_before_disc],
+    ['SKU Platform Discount', s.sku_platform_discount],
+    ['SKU Seller Discount', s.sku_seller_discount],
+    ['SKU Subtotal After Discount', s.sku_subtotal_after_disc],
+    ['Shipping Fee After Discount', s.shipping_fee_after_disc],
+    ['Original Shipping Fee', s.original_shipping_fee],
+    ['Shipping Fee Seller Discount', s.shipping_fee_seller_disc],
+    ['Shipping Fee Platform Discount', s.shipping_fee_platform_disc],
+    ['Payment Platform Discount', s.payment_platform_discount],
+    ['Taxes', s.taxes],
+    ['Order Amount', s.order_amount],
+    ['Order Refund Amount', s.order_refund_amount]
+  ];
+  var html='<thead><tr><th>รายการ</th><th class="num-cell">ยอดรวม</th></tr></thead><tbody>';
+  items.forEach(function(item){
+    html+='<tr><td>'+item[0]+'</td><td class="num-cell" style="font-family:var(--mono)">'+fmt(item[1])+'</td></tr>';
+  });
+  html+='</tbody>';
+  document.getElementById('upload-summary-table').innerHTML=html;
+  document.getElementById('upload-summary').style.display='block';
+}
+function showStatus(msg,type){
+  var el=document.getElementById('upload-status');
+  el.textContent=msg; el.className='status-box status-'+type;
+}
+
+function uploadSettlement(){
+  var sheetId=document.getElementById('settlementSheetId').value.trim();
+  var monthYear=document.getElementById('settlementMonthYear').value.trim();
+  if(!sheetId||!monthYear){showSettlementStatus('กรุณาใส่ข้อมูลให้ครบ','error');return;}
+  google.script.run
+    .withSuccessHandler(function(logs){
+      var dup = logs.data && logs.data.find(function(l){ return l.month_year===monthYear && l.upload_type==='settlement'; });
+      if(dup){
+        var d = new Date(dup.uploaded_at).toLocaleDateString('th-TH');
+        if(!confirm('เดือน '+monthYear+' อัปโหลด Settlement ไปแล้วเมื่อ '+d+'\nแน่ใจจะอัปโหลดซ้ำอีกครั้งไหม?')) return;
+      }
+      doUploadSettlement(sheetId, monthYear);
+    })
+    .withFailureHandler(function(){ doUploadSettlement(sheetId, monthYear); })
+    .getUploadLogs({taxId: currentTaxId, uploadType: 'settlement'});
+}
+function doUploadSettlement(sheetId, monthYear){
+  showSettlementStatus('กำลังอัปโหลด Settlement... รอสักครู่','loading');
+  google.script.run
+    .withSuccessHandler(function(r){
+      if(r.success){
+        var msg='อัปโหลดสำเร็จ: '+r.message;
+        if(r.summary){
+          msg+='\n\nTotal Settlement Amount: '+fmt(r.summary.total_settlement_amount);
+          msg+='\nTotal Revenue: '+fmt(r.summary.total_revenue);
+        }
+        showSettlementStatus(msg,'success');
+        loadUploadLog('settlement','settlement-upload-log','settlement-log-list');
+      } else {
+        showSettlementStatus('เกิดข้อผิดพลาด: '+r.message,'error');
+      }
+    })
+    .withFailureHandler(function(e){showSettlementStatus('เกิดข้อผิดพลาด: '+e.message,'error');})
+    .uploadSettlementToSupabase(sheetId,monthYear,currentTaxId);
+}
+function showSettlementStatus(msg,type){
+  var el=document.getElementById('settlement-status');
+  el.textContent=msg; el.className='status-box status-'+type;
+}
+
+// ORDERS
+function loadOrders(page){
+  currentPage=page;
+var params={taxId:currentTaxId,page:page,limit:parseInt(document.getElementById('page-limit').value),search:document.getElementById('search-order').value.trim(),dateFrom:document.getElementById('date-from').value,dateTo:document.getElementById('date-to').value};  document.getElementById('orders-table').innerHTML='<div class="loading">กำลังโหลด</div>';
+
+  google.script.run.withSuccessHandler(renderOrders).withFailureHandler(e=>document.getElementById('orders-table').innerHTML='<div class="empty">เกิดข้อผิดพลาด: '+e.message+'</div>').getOrders(params);
+}
+function clearSearch(){
+  document.getElementById('search-order').value='';
+  document.getElementById('date-from').value='';
+  document.getElementById('date-to').value='';
+  loadOrders(1);
+}
+var selectedOrders = {};
+
+function renderOrders(result){
+  if(!result.success){document.getElementById('orders-table').innerHTML='<div class="empty">'+result.message+'</div>';return;}
+  var data=result.data;
+  if(!data||data.length===0){document.getElementById('orders-table').innerHTML='<div class="empty">ไม่พบข้อมูล</div>';document.getElementById('orders-stats').style.display='none';return;}
+  
+  var limit=parseInt(document.getElementById('page-limit').value);
+  var startNo=(currentPage-1)*limit+1;
+
+  var html='<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;" id="orders-action-bar">';
+  html+='<label style="display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer;"><input type="checkbox" id="select-all-orders" onchange="toggleSelectAllOrders(this)"> เลือกทั้งหมด</label>';
+  html+='<span id="orders-selected-count" style="font-size:13px;color:var(--text3);"></span>';
+  html+='<button class="btn btn-danger btn-sm" id="btn-delete-orders" onclick="deleteSelectedOrders()" style="display:none;">🗑 ลบที่เลือก</button>';
+  html+='</div>';
+
+  html+='<table><thead><tr><th style="width:36px;"></th><th>#</th><th>Order ID</th><th>วันที่</th><th>สถานะ</th><th class="num-cell">จำนวน</th><th class="num-cell">ยอดก่อน VAT</th><th class="num-cell">VAT</th><th class="num-cell">ลูกหนี้</th><th></th></tr></thead><tbody>';
+
+  data.forEach(function(r,i){
+    var checked = selectedOrders[r.order_id] ? 'checked' : '';
+    html+='<tr id="orow-'+r.order_id+'">';
+    html+='<td><input type="checkbox" class="order-cb" value="'+r.order_id+'" '+checked+' onchange="toggleOrderSelect(this)"></td>';
+    html+='<td class="row-no">'+(startNo+i)+'</td>';
+    html+='<td><span class="order-link" onclick="viewOrder(\''+r.order_id+'\')">'+r.order_id+'</span></td>';
+    html+='<td style="color:var(--text2);font-size:13px">'+(r.created_time||'—')+'</td>';
+    html+='<td>'+getStatusBadge(r.order_status)+'</td>';
+    html+='<td class="num-cell">'+(r.total_qty||0)+'</td>';
+    html+='<td class="num-cell">'+fmt(r.ex_vat)+'</td>';
+    html+='<td class="num-cell">'+fmt(r.vat_amount)+'</td>';
+    html+='<td class="num-cell num-gold">'+fmt(r.tiktok_receivable)+'</td>';
+    html+='<td><button class="btn btn-outline btn-xs" onclick="viewOrder(\''+r.order_id+'\')">ดู</button></td>';
+    html+='</tr>';
+  });
+  html+='</tbody></table>';
+  document.getElementById('orders-table').innerHTML=html;
+
+  updateOrdersActionBar();
+
+  var match=(result.total||'').match(/\/(\d+)/);
+  var totalCount=match?parseInt(match[1]):data.length;
+  totalPages=Math.ceil(totalCount/limit);
+  document.getElementById('orders-count').textContent='ทั้งหมด '+totalCount.toLocaleString()+' รายการ';
+  renderPagination(totalCount);
+
+  if(result.stats){
+    var s=result.stats;
+    document.getElementById('stat-order-count').textContent=parseInt(s.order_count||0).toLocaleString();
+    document.getElementById('stat-ex-vat').textContent=fmt(s.total_ex_vat);
+    document.getElementById('stat-vat').textContent=fmt(s.total_vat);
+    document.getElementById('stat-receivable').textContent=fmt(s.total_receivable);
+    document.getElementById('stat-cancel').textContent=(parseInt(s.cancel_count||0)+parseInt(s.return_count||0)).toLocaleString()+' รายการ';
+    document.getElementById('orders-stats').style.display='grid';
+  }
+}
+
+function toggleOrderSelect(cb) {
+  if (cb.checked) {
+    selectedOrders[cb.value] = true;
+  } else {
+    delete selectedOrders[cb.value];
+  }
+  updateOrdersActionBar();
+}
+
+function toggleSelectAllOrders(cb) {
+  var checkboxes = document.querySelectorAll('.order-cb');
+  checkboxes.forEach(function(c) {
+    c.checked = cb.checked;
+    if (cb.checked) {
+      selectedOrders[c.value] = true;
+    } else {
+      delete selectedOrders[c.value];
+    }
+  });
+  updateOrdersActionBar();
+}
+
+function updateOrdersActionBar() {
+  var count = Object.keys(selectedOrders).length;
+  var countEl = document.getElementById('orders-selected-count');
+  var btnEl = document.getElementById('btn-delete-orders');
+  if (countEl) countEl.textContent = count > 0 ? 'เลือกแล้ว ' + count + ' รายการ' : '';
+  if (btnEl) btnEl.style.display = count > 0 ? 'inline-flex' : 'none';
+}
+
+function deleteSelectedOrders() {
+  var ids = Object.keys(selectedOrders);
+  if (ids.length === 0) { alert('กรุณาเลือกรายการที่ต้องการลบ'); return; }
+  if (!confirm('ต้องการลบ ' + ids.length + ' รายการ ใช่หรือไม่?\nการลบไม่สามารถกู้คืนได้')) return;
+  document.getElementById('btn-delete-orders').textContent = 'กำลังลบ...';
+  document.getElementById('btn-delete-orders').disabled = true;
+  google.script.run
+    .withSuccessHandler(function(r) {
+      if (r.success) {
+        alert('ลบสำเร็จ ' + r.deleted + ' รายการ');
+        selectedOrders = {};
+        loadOrders(1);
+      } else {
+        alert('เกิดข้อผิดพลาด: ' + r.message);
+        document.getElementById('btn-delete-orders').textContent = '🗑 ลบที่เลือก';
+        document.getElementById('btn-delete-orders').disabled = false;
+      }
+    })
+    .withFailureHandler(function(e) {
+      alert('เกิดข้อผิดพลาด: ' + e.message);
+      document.getElementById('btn-delete-orders').textContent = '🗑 ลบที่เลือก';
+      document.getElementById('btn-delete-orders').disabled = false;
+    })
+    .deleteOrders({ taxId: currentTaxId, orderIds: ids });
+}
+function renderPagination(totalCount){
+  var limit=parseInt(document.getElementById('page-limit').value);
+  var start=(currentPage-1)*limit+1,end=Math.min(currentPage*limit,totalCount);
+  var html='<div class="page-info">แสดง '+start+'–'+end+' จาก '+totalCount.toLocaleString()+' รายการ</div><div class="page-btns">';
+  html+='<button onclick="loadOrders(1)" '+(currentPage===1?'disabled':'')+'>«</button>';
+  html+='<button onclick="loadOrders('+(currentPage-1)+')" '+(currentPage===1?'disabled':'')+'>‹</button>';
+  var s=Math.max(1,currentPage-2),e=Math.min(totalPages,s+4);
+  for(var i=s;i<=e;i++) html+='<button onclick="loadOrders('+i+')" class="'+(i===currentPage?'active':'')+'">'+i+'</button>';
+  html+='<button onclick="loadOrders('+(currentPage+1)+')" '+(currentPage===totalPages?'disabled':'')+'>›</button>';
+  html+='<button onclick="loadOrders('+totalPages+')" '+(currentPage===totalPages?'disabled':'')+'>»</button></div>';
+  document.getElementById('pagination').innerHTML=html;
+}
+
+// ORDER DETAIL
+function viewOrder(orderId){
+  currentOrderId=orderId;
+  document.getElementById('modal-order-id').textContent='คำสั่งซื้อ: '+orderId;
+  document.getElementById('modal-badge').innerHTML='';
+  document.getElementById('modal-body').innerHTML='<div class="loading">กำลังโหลด</div>';
+  document.getElementById('modal-footer').innerHTML='<button class="btn btn-danger btn-sm" onclick="confirmDelete()">ลบออเดอร์</button><button class="btn btn-outline btn-sm" onclick="printTaxInvoice()">🖨️ ใบกำกับภาษี</button><button class="btn btn-outline btn-sm" onclick="closeModal()">ยกเลิก</button><button class="btn btn-gold btn-sm" onclick="saveOrder()">บันทึก</button>';
+  document.getElementById('modal-overlay').classList.add('show');
+  google.script.run.withSuccessHandler(renderOrderDetail).withFailureHandler(e=>document.getElementById('modal-body').innerHTML='<div class="empty">'+e.message+'</div>').getOrderDetail(orderId);
+}
+function renderOrderDetail(result){
+  if(!result.success||!result.data.length){document.getElementById('modal-body').innerHTML='<div class="empty">ไม่พบข้อมูล</div>';return;}
+  currentOrderData=result.data;
+  var rows=result.data,r=rows[0];
+  document.getElementById('modal-badge').innerHTML=getStatusBadge(r.order_status);
+
+  // รวมทุก SKU
+  var totalQty   = rows.reduce(function(s,x){return s+(parseFloat(x.quantity)||0);},0);
+  var grossSales = rows.reduce(function(s,x){return s+(parseFloat(x.subtotal_before_disc)||0);},0);
+  var discount   = rows.reduce(function(s,x){return s+(parseFloat(x.sku_seller_discount)||0);},0);
+  var netSales   = rows.reduce(function(s,x){return s+(parseFloat(x.subtotal_after_disc)||0);},0);
+  var vat        = rows.reduce(function(s,x){return s+(parseFloat(x.vat_amount)||0);},0);
+  var exVat      = rows.reduce(function(s,x){return s+(parseFloat(x.total_ex_vat)||0);},0);
+
+  // ค่าขนส่งเอาแค่แถวแรก (shipping_once)
+  var shipping = parseFloat(r.shipping_per_order)||0;
+
+  // ยอดรวม = netSales + shipping
+  var total = Math.round((netSales + shipping)*100)/100;
+  vat       = Math.round(vat*100)/100;
+  exVat     = Math.round(exVat*100)/100;
+
+  var html='<div class="info-grid">'
+    +'<div class="info-item"><div class="info-label">พนักงานขาย</div><input class="info-input" id="edit-staff" value="C001"></div>'
+    +'<div class="info-item"><div class="info-label">วันที่สั่งซื้อ</div><div class="info-value">'+(r.created_time||'—')+'</div></div>'
+    +'<div class="info-item"><div class="info-label">วันที่จัดส่ง</div><div class="info-value">'+(r.rts_time||'—')+'</div></div>'
+    +'<div class="info-item"><div class="info-label">สถานะออเดอร์</div><div class="info-value">'+getStatusBadge(r.order_status)+'</div></div>'
+    +'</div>';
+
+  html+='<div class="section-label">รายการสินค้า</div>';
+  html+='<table class="items-table"><thead><tr>'
+    +'<th style="width:70px">จำนวน</th>'
+    +'<th>Seller SKU</th>'
+    +'<th style="text-align:right;width:120px">ราคา/ชิ้น</th>'
+    +'<th style="width:36px"></th>'
+    +'</tr></thead><tbody id="items-tbody">';
+
+  rows.forEach(function(item,i){
+    html+='<tr id="item-row-'+i+'">'
+      +'<td><input type="number" value="'+(item.quantity||1)+'" id="item-qty-'+i+'" onchange="recalc()"></td>'
+      +'<td><input type="text" value="'+(item.seller_sku||'')+'" id="item-sku-'+i+'"></td>'
+      +'<td><input type="number" value="'+(item.sku_unit_original_price||0)+'" id="item-price-'+i+'" style="text-align:right" onchange="recalc()"></td>'
+      +'<td><button class="btn btn-outline btn-xs" onclick="removeRow('+i+')" style="padding:4px 8px;color:var(--danger)">✕</button></td>'
+      +'</tr>';
+  });
+
+  html+='</tbody></table>';
+  html+='<span class="add-row-btn" onclick="addRow()">＋ เพิ่มรายการ</span>';
+
+  html+='<div class="summary-box">'
+    +'<div class="summary-row"><span>รวมยอดสินค้า</span><span class="summary-num" id="sum-gross">'+fmt(grossSales)+'</span></div>'
+    +'<div class="summary-row"><span>ค่าขนส่ง</span><span class="summary-num" id="sum-shipping">'+fmt(shipping)+'</span></div>'
+    +'<div class="summary-row"><span>ส่วนลด Seller</span><input type="number" class="summary-input" id="edit-discount" value="'+discount+'" onchange="recalc()"></div>'
+    +'<div class="summary-row"><span>ยอดหลังหักส่วนลด</span><span class="summary-num" id="sum-net">'+fmt(total)+'</span></div>'
+    +'<div class="summary-row"><span>ภาษีมูลค่าเพิ่ม 7%</span><span class="summary-num" id="sum-vat">'+fmt(vat)+'</span></div>'
+    +'<div class="summary-row"><span>ยอดไม่รวม VAT</span><span class="summary-num" id="sum-exvat">'+fmt(exVat)+'</span></div>'
+    +'<div class="summary-row total"><span>รวมทั้งสิ้น</span><span class="summary-num" id="sum-total">'+fmt(total)+'</span></div>'
+    +'<div class="summary-row highlight"><span>ยอดลูกหนี้ TikTok</span><span class="summary-num" id="sum-ar">'+fmt(total)+'</span></div>'
+    +'<div class="summary-row" style="color:var(--text3);font-size:13px"><span>จำนวนรวม</span><span id="sum-qty">'+totalQty+'</span></div>'
+    +'</div>';
+
+  document.getElementById('modal-body').innerHTML=html;
+}
+function recalc(){
+  var tbody=document.getElementById('items-tbody');if(!tbody)return;
+  var rows=tbody.querySelectorAll('tr'),gross=0,qty=0;
+  rows.forEach(function(row,i){
+    var q=parseFloat(document.getElementById('item-qty-'+i)?.value)||0;
+    var p=parseFloat(document.getElementById('item-price-'+i)?.value)||0;
+    gross+=q*p; qty+=q;
+  });
+  var disc=parseFloat(document.getElementById('edit-discount')?.value)||0;
+  var shipping=parseFloat(currentOrderData[0]?.shipping_per_order)||0;
+  var net=gross-disc+shipping,vat=Math.round(net*7/107*100)/100,exvat=net-vat;
+  if(document.getElementById('sum-gross')) document.getElementById('sum-gross').textContent=fmt(gross);
+  if(document.getElementById('sum-net')) document.getElementById('sum-net').textContent=fmt(net);
+  if(document.getElementById('sum-vat')) document.getElementById('sum-vat').textContent=fmt(vat);
+  if(document.getElementById('sum-exvat')) document.getElementById('sum-exvat').textContent=fmt(exvat);
+  if(document.getElementById('sum-total')) document.getElementById('sum-total').textContent=fmt(net);
+  if(document.getElementById('sum-ar')) document.getElementById('sum-ar').textContent=fmt(net);
+  if(document.getElementById('sum-qty')) document.getElementById('sum-qty').textContent=qty;
+}
+function addRow(){
+  var tbody=document.getElementById('items-tbody');
+  var i=tbody.querySelectorAll('tr').length;
+  var tr=document.createElement('tr');
+  tr.id='item-row-'+i;
+  tr.innerHTML='<td><input type="number" value="1" id="item-qty-'+i+'" onchange="recalc()"></td><td><input type="text" placeholder="Seller SKU" id="item-sku-'+i+'"></td><td><input type="number" value="0" id="item-price-'+i+'" style="text-align:right" onchange="recalc()"></td><td><button class="btn btn-outline btn-xs" onclick="this.closest(\'tr\').remove();recalc()" style="padding:4px 8px;color:var(--danger)">✕</button></td>';
+  tbody.appendChild(tr);
+}
+function removeRow(i){var row=document.getElementById('item-row-'+i);if(row){row.remove();recalc();}}
+function saveOrder(){alert('บันทึกสำเร็จ');}
+function confirmDelete(){
+  if(!confirm('ต้องการลบออเดอร์ '+currentOrderId+' ใช่หรือไม่?')) return;
+  google.script.run.withSuccessHandler(function(r){if(r.success){closeModal();loadOrders(currentPage);alert('ลบสำเร็จ');}else alert('ลบไม่สำเร็จ: '+r.message);}).deleteOrder(currentOrderId);
+}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('show');}
+
+// SETTLEMENT
+function loadSettlement(page){
+  settlementPage=page;
+var params={taxId:currentTaxId,page:page,limit:parseInt(document.getElementById('settlement-limit').value),search:document.getElementById('search-settlement').value.trim(),dateFrom:document.getElementById('settlement-date-from').value,dateTo:document.getElementById('settlement-date-to').value};  document.getElementById('settlement-table').innerHTML='<div class="loading">กำลังโหลด</div>';
+  google.script.run.withSuccessHandler(renderSettlement).withFailureHandler(e=>document.getElementById('settlement-table').innerHTML='<div class="empty">'+e.message+'</div>').getSettlementList(params);
+}
+function clearSettlementSearch(){
+  document.getElementById('search-settlement').value='';
+  document.getElementById('settlement-date-from').value='';
+  document.getElementById('settlement-date-to').value='';
+  loadSettlement(1);
+}
+function renderSettlement(result){
+  if(!result.success){document.getElementById('settlement-table').innerHTML='<div class="empty">'+result.message+'</div>';return;}
+  var data=result.data;
+  if(!data||data.length===0){document.getElementById('settlement-table').innerHTML='<div class="empty">ไม่พบข้อมูล</div>';return;}
+  var html='<table><thead><tr><th>#</th><th>Order ID</th><th>Order Date</th><th>Settled Time</th><th class="num-cell">Total Revenue</th><th class="num-cell">เงินรับสุทธิ</th><th class="num-cell">ค่าใช้จ่าย TikTok</th><th class="num-cell">ปรับปรุง</th><th>Year-Month</th><th></th></tr></thead><tbody>';
+  var limit=parseInt(document.getElementById('settlement-limit').value);
+  var startNo=(settlementPage-1)*limit+1;
+  data.forEach(function(r,i){
+    html+='<tr><td class="row-no">'+(startNo+i)+'</td><td><span class="order-link" onclick="viewSettlement(\''+r.order_id+'\')">'+r.order_id+'</span></td><td style="font-size:13px;color:var(--text2)">'+(r.order_date||'—')+'</td><td style="font-size:13px;color:var(--text2)">'+(r.order_settled_time||'—')+'</td><td class="num-cell">'+fmt(r.total_revenue)+'</td><td class="num-cell num-pos">'+fmt(r.net_amount)+'</td><td class="num-cell num-neg">'+fmt(r.tiktok_fees)+'</td><td class="num-cell">'+fmt(r.adjustment)+'</td><td style="font-size:13px"><span class="badge badge-gold">'+(r.month_year||'—')+'</span></td><td><button class="btn btn-outline btn-xs" onclick="viewSettlement(\''+r.order_id+'\')">ดู</button></td></tr>';
+  });
+  html+='</tbody></table>';
+  document.getElementById('settlement-table').innerHTML=html;
+  var match=(result.total||'').match(/\/(\d+)/);
+  var totalCount=match?parseInt(match[1]):data.length;
+  settlementTotalPages=Math.ceil(totalCount/limit);
+  document.getElementById('settlement-count').textContent='ทั้งหมด '+totalCount.toLocaleString()+' รายการ';
+  renderSettlementPagination(totalCount);
+}
+function renderSettlementPagination(totalCount){
+  var limit=parseInt(document.getElementById('settlement-limit').value);
+  var start=(settlementPage-1)*limit+1,end=Math.min(settlementPage*limit,totalCount);
+  var html='<div class="page-info">แสดง '+start+'–'+end+' จาก '+totalCount.toLocaleString()+' รายการ</div><div class="page-btns">';
+  html+='<button onclick="loadSettlement(1)" '+(settlementPage===1?'disabled':'')+'>«</button>';
+  html+='<button onclick="loadSettlement('+(settlementPage-1)+')" '+(settlementPage===1?'disabled':'')+'>‹</button>';
+  var s=Math.max(1,settlementPage-2),e=Math.min(settlementTotalPages,s+4);
+  for(var i=s;i<=e;i++) html+='<button onclick="loadSettlement('+i+')" class="'+(i===settlementPage?'active':'')+'">'+i+'</button>';
+  html+='<button onclick="loadSettlement('+(settlementPage+1)+')" '+(settlementPage===settlementTotalPages?'disabled':'')+'>›</button>';
+  html+='<button onclick="loadSettlement('+settlementTotalPages+')" '+(settlementPage===settlementTotalPages?'disabled':'')+'>»</button></div>';
+  document.getElementById('settlement-pagination').innerHTML=html;
+}
+function viewSettlement(orderId){
+  document.getElementById('modal-order-id').textContent='Settlement: '+orderId;
+  document.getElementById('modal-badge').innerHTML='';
+  document.getElementById('modal-body').innerHTML='<div class="loading">กำลังโหลด</div>';
+  document.getElementById('modal-footer').innerHTML='<button class="btn btn-outline btn-sm" onclick="closeModal()">ปิด</button>';
+  document.getElementById('modal-overlay').classList.add('show');
+  google.script.run.withSuccessHandler(renderSettlementDetail).withFailureHandler(e=>document.getElementById('modal-body').innerHTML='<div class="empty">'+e.message+'</div>').getSettlementDetail(orderId);
+}
+function renderSettlementDetail(result){
+  if(!result.success||!result.data.length){document.getElementById('modal-body').innerHTML='<div class="empty">ไม่พบข้อมูล</div>';return;}
+  var rows=result.data;
+  var html='<div class="section-label" style="margin-bottom:14px;">รายละเอียดทั้งหมด '+rows.length+' รายการ</div>';
+  html+='<table class="items-table"><thead><tr><th>Type</th><th>Order Date</th><th>Settled Time</th><th style="text-align:right">Total Revenue</th><th style="text-align:right">เงินรับสุทธิ</th><th style="text-align:right">ค่าใช้จ่าย TikTok</th><th style="text-align:right">ปรับปรุง</th></tr></thead><tbody>';
+  var sumRevenue=0,sumNet=0,sumFees=0,sumAdj=0;
+  rows.forEach(function(r){
+    sumRevenue+=parseFloat(r.total_revenue)||0;sumNet+=parseFloat(r.total_settlement_amount)||0;sumFees+=parseFloat(r.total_fees)||0;sumAdj+=parseFloat(r.adjustment_amount)||0;
+    html+='<tr><td>'+(r.type||'—')+'</td><td style="font-size:12px">'+(r.order_created_time||'—')+'</td><td style="font-size:12px">'+(r.order_settled_time||'—')+'</td><td style="text-align:right;font-family:var(--mono)">'+fmt(r.total_revenue)+'</td><td style="text-align:right;font-family:var(--mono);color:var(--success)">'+fmt(r.total_settlement_amount)+'</td><td style="text-align:right;font-family:var(--mono);color:var(--danger)">'+fmt(r.total_fees)+'</td><td style="text-align:right;font-family:var(--mono)">'+fmt(r.adjustment_amount)+'</td></tr>';
+  });
+  html+='</tbody></table><div class="summary-box"><div class="summary-row"><span>Total Revenue</span><span class="summary-num">'+fmt(sumRevenue)+'</span></div><div class="summary-row highlight"><span>เงินรับสุทธิ</span><span class="summary-num">'+fmt(sumNet)+'</span></div><div class="summary-row"><span>ค่าใช้จ่าย TikTok</span><span class="summary-num num-neg">'+fmt(sumFees)+'</span></div><div class="summary-row"><span>รายการปรับปรุง</span><span class="summary-num">'+fmt(sumAdj)+'</span></div></div>';
+  document.getElementById('modal-body').innerHTML=html;
+}
+
+// SETTINGS
+function loadSettings(){
+  google.script.run.withSuccessHandler(renderSettings).withFailureHandler(function(e){document.getElementById('settings-body').innerHTML='<div class="empty">'+e.message+'</div>';}).getCompanySettings(currentTaxId);
+}
+function renderSettings(result){
+  if(!result.success){document.getElementById('settings-body').innerHTML='<div class="empty">'+result.message+'</div>';return;}
+  var s=result.data;
+  var html='<div class="settings-grid">';
+  html+=settingField('program_name','ชื่อโปรแกรม',s.program_name);
+  html+=settingField('company_name_th','ชื่อบริษัท (ไทย)',s.company_name_th);
+  html+=settingField('company_name_en','ชื่อบริษัท (อังกฤษ)',s.company_name_en);
+  html+=settingField('branch_name','ชื่อสาขา',s.branch_name);
+  html+=settingField('branch_code','รหัสสาขา',s.branch_code);
+  html+=settingField('tax_id','เลขประจำตัวผู้เสียภาษี',s.tax_id);
+  html+=settingField('phone','เบอร์โทรศัพท์',s.phone);
+  html+=settingField('email','อีเมล',s.email);
+  html+=settingField('website','เว็บไซต์',s.website);
+  html+='</div>';
+  html+='<div style="margin-top:16px"><div class="form-group"><label class="form-label">ที่อยู่</label><textarea id="field-address" class="form-input">'+(s.address||'')+'</textarea></div></div>';
+  html+='<div style="margin-top:16px"><label class="form-label">สถานะ VAT</label><label class="checkbox-wrap"><input type="checkbox" id="field-is_vat" '+(s.is_vat?'checked':'')+'>  <span class="checkbox-label">จดทะเบียนภาษีมูลค่าเพิ่ม (VAT)</span></label></div>';
+  document.getElementById('settings-body').innerHTML=html;
+}
+function settingField(id,label,value){
+  return '<div class="form-group"><label class="form-label">'+label+'</label><input type="text" id="field-'+id+'" class="form-input" value="'+(value||'')+'"></div>';
+}
+function saveSettings(){
+  var settings={
+    program_name:    document.getElementById('field-program_name').value,
+    company_name_th: document.getElementById('field-company_name_th').value,
+    company_name_en: document.getElementById('field-company_name_en').value,
+    branch_name:     document.getElementById('field-branch_name').value,
+    branch_code:     document.getElementById('field-branch_code').value,
+    tax_id:          currentTaxId,
+    address:         document.getElementById('field-address').value,
+    phone:           document.getElementById('field-phone').value,
+    email:           document.getElementById('field-email').value,
+    website:         document.getElementById('field-website').value,
+    is_vat:          document.getElementById('field-is_vat').checked
+  };
+  google.script.run
+    .withSuccessHandler(function(r){
+      if(r.success){
+        alert('บันทึกสำเร็จ');
+        document.querySelector('.logo-name').textContent = settings.company_name_th || 'Promthong';
+      } else {
+        alert('เกิดข้อผิดพลาด: '+r.message);
+      }
+    })
+    .withFailureHandler(function(e){alert('เกิดข้อผิดพลาด: '+e.message);})
+    .saveCompanySettings(settings);
+}
+
+// REPORT
+var reportTypeNames={all:'รายละเอียดคำสั่งซื้อ (รวมทั้งหมด)',cancel:'รายละเอียดคำสั่งซื้อ (เฉพาะรายการยกเลิก)',net:'รายละเอียดคำสั่งซื้อ (สุทธิหลังหักยกเลิก)'};
+function setReportType(type,el){
+  reportType=type;
+  document.querySelectorAll('#report-type-btns button').forEach(b=>b.className='btn btn-outline btn-sm');
+  el.className='btn btn-primary btn-sm';
+}
+function setReportGroup(group,el){
+  reportGroup=group;
+  document.querySelectorAll('#report-group-btns button').forEach(b=>b.className='btn btn-outline btn-sm');
+  el.className='btn btn-primary btn-sm';
+}
+function loadReport(){
+  var dateFrom=document.getElementById('report-date-from').value;
+  var dateTo=document.getElementById('report-date-to').value;
+  if(!dateFrom||!dateTo){alert('กรุณาเลือกวันที่เริ่มต้นและสิ้นสุด');return;}
+  document.getElementById('report-preview-card').style.display='block';
+  document.getElementById('report-table').innerHTML='<div class="loading">กำลังโหลด</div>';
+  google.script.run.withSuccessHandler(function(r){companyData=r.success?r.data:{};loadReportData(dateFrom,dateTo);}).getCompanySettings();
+}
+function loadReportData(dateFrom,dateTo){
+  google.script.run.withSuccessHandler(function(result){
+    if(!result.success){document.getElementById('report-table').innerHTML='<div class="empty">'+result.message+'</div>';return;}
+    reportData=result;renderReportHeader(dateFrom,dateTo);renderReportTable(result);
+  }).withFailureHandler(function(e){document.getElementById('report-table').innerHTML='<div class="empty">'+e.message+'</div>';}).getReport({taxId:currentTaxId,dateFrom:dateFrom,dateTo:dateTo,type:reportType,groupBy:reportGroup});
+}
+function renderReportHeader(dateFrom,dateTo){
+  var s=companyData||{};
+  document.getElementById('rpt-company-th').textContent=s.company_name_th||'';
+  document.getElementById('rpt-company-en').textContent=s.company_name_en||'';
+  document.getElementById('rpt-address').textContent=s.address||'';
+  document.getElementById('rpt-contact').textContent=(s.phone?'โทร: '+s.phone:'')+' '+(s.email?'อีเมล: '+s.email:'')+' '+(s.tax_id?'เลขผู้เสียภาษี: '+s.tax_id:'');
+  document.getElementById('rpt-title').textContent=(reportGroup==='date'?'ยอดขายออนไลน์':'รายละเอียดคำสั่งซื้อ')+' – TikTok Shop';
+  document.getElementById('rpt-period').textContent='ช่วงเวลา: '+dateFrom+' ถึง '+dateTo;
+  document.getElementById('report-preview-title').textContent='รายงาน — '+reportTypeNames[reportType];
+}
+function renderReportTable(result){
+  var data=result.data,total=result.total;
+  var isDate=reportGroup==='date',col1=isDate?'วันที่':'Order ID';
+  var cols=[col1,'จำนวนที่ขาย','ยอดขายสินค้า','ส่วนลดสินค้า','ยอดขายหักส่วนลด','ยอดค่าขนส่ง','ลูกหนี้','ภาษีมูลค่าเพิ่ม','ราคาไม่รวมภาษี','ส่วนลดพิเศษ'];
+  var html='<table><thead><tr>';
+  cols.forEach(function(c,i){html+='<th'+(i>0?' class="num-cell"':'')+'>'+c+'</th>';});
+  html+='</tr></thead><tbody>';
+  html+='<tr style="background:var(--dark2);color:var(--gold-light);font-weight:700;"><td style="padding:12px 14px;font-weight:700;">รวมทั้งหมด</td><td class="num-cell" style="color:var(--gold-light)">'+fmt(total.total_qty)+'</td><td class="num-cell" style="color:var(--gold-light)">'+fmt(total.gross_sales)+'</td><td class="num-cell" style="color:var(--gold-light)">'+fmt(total.total_discount)+'</td><td class="num-cell" style="color:var(--gold-light)">'+fmt(total.net_sales)+'</td><td class="num-cell" style="color:var(--gold-light)">'+fmt(total.shipping)+'</td><td class="num-cell" style="color:var(--gold-light)">'+fmt(total.ar)+'</td><td class="num-cell" style="color:var(--gold-light)">'+fmt(total.vat_amount)+'</td><td class="num-cell" style="color:var(--gold-light)">'+fmt(total.ex_vat)+'</td><td class="num-cell" style="color:var(--gold-light)">'+fmt(total.additional_discount)+'</td></tr>';
+  data.forEach(function(r){html+='<tr><td>'+(r.group_key||'—')+'</td><td class="num-cell">'+fmt(r.total_qty)+'</td><td class="num-cell">'+fmt(r.gross_sales)+'</td><td class="num-cell">'+fmt(r.total_discount)+'</td><td class="num-cell">'+fmt(r.net_sales)+'</td><td class="num-cell">'+fmt(r.shipping)+'</td><td class="num-cell num-gold">'+fmt(r.ar)+'</td><td class="num-cell">'+fmt(r.vat_amount)+'</td><td class="num-cell">'+fmt(r.ex_vat)+'</td><td class="num-cell">'+fmt(r.additional_discount)+'</td></tr>';});
+  html+='</tbody></table>';
+  document.getElementById('report-table').innerHTML=html;
+}
+function exportExcel(){
+  if(!reportData){alert('กรุณาดูพรีวิวก่อน');return;}
+  var data=reportData.data,total=reportData.total;
+  var isDate=reportGroup==='date',col1=isDate?'วันที่':'Order ID';
+  var rows=[];
+  rows.push([(companyData.company_name_th||'')]);
+  rows.push([(companyData.company_name_en||'')]);
+  rows.push([document.getElementById('rpt-title').textContent]);
+  rows.push([document.getElementById('rpt-period').textContent]);
+  rows.push([]);
+  rows.push([col1,'จำนวนที่ขาย','ยอดขายสินค้า','ส่วนลดสินค้า','ยอดขายหักส่วนลด','ยอดค่าขนส่ง','ลูกหนี้','ภาษีมูลค่าเพิ่ม','ราคาไม่รวมภาษี','ส่วนลดพิเศษ']);
+  rows.push(['รวม',total.total_qty,total.gross_sales,total.total_discount,total.net_sales,total.shipping,total.ar,total.vat_amount,total.ex_vat,total.additional_discount]);
+  data.forEach(function(r){rows.push([r.group_key,r.total_qty,r.gross_sales,r.total_discount,r.net_sales,r.shipping,r.ar,r.vat_amount,r.ex_vat,r.additional_discount]);});
+  var csv=rows.map(function(row){return row.map(function(cell){var val=cell===null||cell===undefined?'':cell;return '"'+String(val).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+  var blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download='report_tiktok_'+new Date().toISOString().slice(0,10)+'.csv';a.click();URL.revokeObjectURL(url);
+}
+function exportPDF(){if(!reportData){alert('กรุณาดูพรีวิวก่อน');return;}window.print();}
+
+// RECONCILE
+function uploadEarnings(){
+  var sheetId=document.getElementById('earningsSheetId').value.trim();
+  var monthYear=document.getElementById('earningsMonthYear').value.trim();
+  if(!sheetId||!monthYear){showEarningsStatus('กรุณาใส่ข้อมูลให้ครบ','error');return;}
+  google.script.run
+    .withSuccessHandler(function(logs){
+      var dup = logs.data && logs.data.find(function(l){ return l.month_year===monthYear && l.upload_type==='earnings'; });
+      if(dup){
+        var d = new Date(dup.uploaded_at).toLocaleDateString('th-TH');
+        if(!confirm('เดือน '+monthYear+' อัปโหลด Earnings ไปแล้วเมื่อ '+d+'\nแน่ใจจะอัปโหลดซ้ำอีกครั้งไหม?')) return;
+      }
+      doUploadEarnings(sheetId, monthYear);
+    })
+    .withFailureHandler(function(){ doUploadEarnings(sheetId, monthYear); })
+    .getUploadLogs({taxId: currentTaxId, uploadType: 'earnings'});
+}
+function doUploadEarnings(sheetId, monthYear){
+  showEarningsStatus('กำลังอัปโหลด... รอสักครู่','loading');
+  google.script.run
+    .withSuccessHandler(function(r){
+      if(r.success){
+        showEarningsStatus('อัปโหลดสำเร็จ: '+r.message,'success');
+        loadUploadLog('earnings','earnings-upload-log','earnings-log-list');
+      } else {
+        showEarningsStatus('เกิดข้อผิดพลาด: '+r.message,'error');
+      }
+    })
+    .withFailureHandler(function(e){showEarningsStatus('เกิดข้อผิดพลาด: '+e.message,'error');})
+    .uploadEarningsToSupabase(sheetId,monthYear,currentTaxId);
+}
+function showEarningsStatus(msg,type){var el=document.getElementById('earnings-upload-status');el.textContent=msg;el.className='status-box status-'+type;}
+function clearReconcile(){document.getElementById('reconcile-date-from').value='';document.getElementById('reconcile-date-to').value='';document.getElementById('reconcile-table').innerHTML='<div class="empty">กดตรวจสอบเพื่อโหลดข้อมูล</div>';}
+function loadReconcile(){
+  var dateFrom=document.getElementById('reconcile-date-from').value;var dateTo=document.getElementById('reconcile-date-to').value;
+  if(!dateFrom||!dateTo){alert('กรุณาเลือกช่วงวันที่');return;}
+  document.getElementById('reconcile-table').innerHTML='<div class="loading">กำลังตรวจสอบ</div>';
+google.script.run.withSuccessHandler(renderReconcile).withFailureHandler(e=>document.getElementById('reconcile-table').innerHTML='<div class="empty">'+e.message+'</div>').getReconcileData({taxId:currentTaxId,dateFrom:dateFrom,dateTo:dateTo});
+}
+function renderReconcile(result){
+  if(!result.success){document.getElementById('reconcile-table').innerHTML='<div class="empty">'+result.message+'</div>';return;}
+  var data=result.data;
+  if(!data||data.length===0){document.getElementById('reconcile-table').innerHTML='<div class="empty">ไม่พบข้อมูล</div>';return;}
+  var html='<table><thead><tr><th>Type</th><th>Reference ID</th><th>Request Time</th><th class="num-cell">Amount</th><th>Status</th><th>Success Time</th><th>Bank Account</th><th class="num-cell">เงินรอโอน TikTok</th><th class="num-cell">ถอนเงินเข้าธนาคาร</th><th class="num-cell">ยอด Settlement</th><th>ผลตรวจสอบ</th><th>สถานะชำระ</th></tr></thead><tbody>';
+  data.forEach(function(r){
+    var isEarnings=(r.type||'').toLowerCase()==='earnings';var isWithdrawal=(r.type||'').toLowerCase()==='withdrawal';
+    var earningsAmt=isEarnings?r.earnings_sum:null;var withdrawalAmt=isWithdrawal?Math.abs(parseFloat(r.amount)||0):null;var settlementAmt=r.settlement_sum;
+    var checkHtml='<span class="badge badge-secondary">—</span>';
+    if(isEarnings&&settlementAmt!==null){var diff=Math.round((parseFloat(earningsAmt||0)-parseFloat(settlementAmt||0))*100)/100;checkHtml=diff===0?'<span class="badge badge-success">ตรงกัน</span>':'<span class="badge badge-danger">ต่าง '+fmt(diff)+'</span>';}
+    var verifyHtml='';
+    if(isEarnings){verifyHtml=r.is_verified?'<span class="badge badge-success">รับชำระแล้ว</span>':'<button class="btn btn-outline btn-xs" onclick="confirmVerify(\''+r.reference_id+'\',\''+r.success_time+'\','+( earningsAmt||0)+')">ยืนยันรับชำระ</button>';}else{verifyHtml='<span class="badge badge-secondary">—</span>';}
+    var refHtml=isEarnings?'<span class="order-link" onclick="viewEarningsDetail(\''+r.reference_id+'\',\''+r.success_time+'\','+( earningsAmt||0)+','+(r.is_verified?'true':'false')+')">'+r.reference_id+'</span>':(r.reference_id||'—');
+    html+='<tr><td><span class="badge '+(isEarnings?'badge-info':'badge-secondary')+'">'+(r.type||'—')+'</span></td><td style="font-size:12px;font-family:var(--mono)">'+refHtml+'</td><td style="font-size:13px">'+(r.request_time||'—')+'</td><td class="num-cell">'+fmt(r.amount)+'</td><td>'+(r.status||'—')+'</td><td style="font-size:13px">'+(r.success_time||'—')+'</td><td style="font-size:12px">'+(r.bank_account||'—')+'</td><td class="num-cell num-pos">'+(earningsAmt!==null?fmt(earningsAmt):'—')+'</td><td class="num-cell num-neg">'+(withdrawalAmt!==null?fmt(withdrawalAmt):'—')+'</td><td class="num-cell">'+(settlementAmt!==null?fmt(settlementAmt):'—')+'</td><td>'+checkHtml+'</td><td>'+verifyHtml+'</td></tr>';
+  });
+  html+='</tbody></table>';
+  document.getElementById('reconcile-table').innerHTML=html;
+  document.getElementById('reconcile-count').textContent='ทั้งหมด '+data.length+' รายการ';
+}
+function viewEarningsDetail(refId,settledDate,earningsAmt,isVerified){
+  document.getElementById('modal-order-id').textContent='Reference: '+refId;
+  document.getElementById('modal-badge').innerHTML=isVerified?'<span class="badge badge-success">รับชำระแล้ว</span>':'<span class="badge badge-warning">รอยืนยัน</span>';
+  document.getElementById('modal-body').innerHTML='<div class="loading">กำลังโหลดรายการออเดอร์</div>';
+  document.getElementById('modal-footer').innerHTML=isVerified?'<button class="btn btn-outline btn-sm" onclick="closeModal()">ปิด</button>':'<button class="btn btn-outline btn-sm" onclick="closeModal()">ปิด</button><button class="btn btn-gold btn-sm" onclick="confirmVerify(\''+refId+'\',\''+settledDate+'\','+earningsAmt+')">ยืนยันรับชำระเงิน</button>';
+  document.getElementById('modal-overlay').classList.add('show');
+  google.script.run.withSuccessHandler(function(result){renderEarningsDetail(result,settledDate,earningsAmt,refId);}).withFailureHandler(function(e){document.getElementById('modal-body').innerHTML='<div class="empty">'+e.message+'</div>';}).getOrdersBySettledDate({settledDate:settledDate});
+}
+function renderEarningsDetail(result,settledDate,earningsAmt,refId){
+  if(!result.success||!result.data.length){document.getElementById('modal-body').innerHTML='<div class="empty">ไม่พบรายการออเดอร์วันนี้</div>';return;}
+  var rows=result.data;
+  var sumSettlement=rows.reduce(function(s,r){return s+(parseFloat(r.total_settlement_amount)||0);},0);
+  sumSettlement=Math.round(sumSettlement*100)/100;
+  var diff=Math.round((parseFloat(earningsAmt)-sumSettlement)*100)/100;
+  var html='<div class="info-grid" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:18px;"><div class="info-item"><div class="info-label">Success Time</div><div class="info-value" style="font-size:13px">'+settledDate+'</div></div><div class="info-item"><div class="info-label">Earnings (TikTok)</div><div class="info-value num-pos" style="font-family:var(--mono)">'+fmt(earningsAmt)+'</div></div><div class="info-item"><div class="info-label">ยอด Settlement รวม</div><div class="info-value" style="font-family:var(--mono)">'+fmt(sumSettlement)+'</div></div></div>';
+  html+='<div style="margin-bottom:16px;text-align:center;">'+(diff===0?'<span class="badge badge-success" style="font-size:14px;padding:7px 20px;">ยอดตรงกัน</span>':'<span class="badge badge-danger" style="font-size:14px;padding:7px 20px;">ต่างกัน '+fmt(diff)+' บาท</span>')+'</div>';
+  html+='<div class="section-label">รายการออเดอร์ที่ settled วันที่ '+settledDate+' ('+rows.length+' รายการ)</div>';
+  html+='<table class="items-table"><thead><tr><th>#</th><th>Order ID</th><th style="text-align:right">Total Revenue</th><th style="text-align:right">เงินรับสุทธิ</th><th style="text-align:right">ค่าธรรมเนียม</th></tr></thead><tbody>';
+  rows.forEach(function(r,i){html+='<tr><td class="row-no">'+(i+1)+'</td><td style="font-family:var(--mono);font-size:12px">'+(r.order_id||'—')+'</td><td style="text-align:right;font-family:var(--mono)">'+fmt(r.total_revenue)+'</td><td style="text-align:right;font-family:var(--mono);color:var(--success)">'+fmt(r.total_settlement_amount)+'</td><td style="text-align:right;font-family:var(--mono);color:var(--danger)">'+fmt(r.total_fees)+'</td></tr>';});
+  html+='</tbody></table><div class="summary-box"><div class="summary-row total"><span>รวมเงินรับสุทธิทั้งหมด</span><span class="summary-num">'+fmt(sumSettlement)+'</span></div></div>';
+  document.getElementById('modal-body').innerHTML=html;
+}
+function confirmVerify(refId,settledDate,earningsAmt){
+  if(!confirm('ยืนยันการรับชำระเงิน\nReference: '+refId+'\nวันที่: '+settledDate+'\nยอด: '+fmt(earningsAmt)+' บาท')) return;
+  google.script.run.withSuccessHandler(function(r){if(r.success){alert('ยืนยันรับชำระเงินสำเร็จ');closeModal();loadReconcile();}else alert('เกิดข้อผิดพลาด: '+r.message);}).withFailureHandler(function(e){alert('เกิดข้อผิดพลาด: '+e.message);}).verifyEarnings(refId);
+}
+
+// RECEIVABLE
+function loadAR(page){
+  arPage=page;
+  var params={taxId:currentTaxId,page:page,limit:parseInt(document.getElementById('ar-limit').value),search:document.getElementById('search-ar').value.trim(),dateFrom:document.getElementById('ar-date-from').value,dateTo:document.getElementById('ar-date-to').value};
+  document.getElementById('ar-table').innerHTML='<div class="loading">กำลังโหลด</div>';
+  google.script.run.withSuccessHandler(renderAR).withFailureHandler(function(e){document.getElementById('ar-table').innerHTML='<div class="empty">'+e.message+'</div>';}).getARReconcile(params);
+}
+function clearAR(){document.getElementById('search-ar').value='';document.getElementById('ar-date-from').value='';document.getElementById('ar-date-to').value='';loadAR(1);}
+function renderAR(result){
+  if(!result.success){document.getElementById('ar-table').innerHTML='<div class="empty">'+result.message+'</div>';return;}
+  var data=result.data;
+  if(!data||data.length===0){document.getElementById('ar-table').innerHTML='<div class="empty">ไม่พบข้อมูล</div>';return;}
+  var html='<table><thead><tr><th>#</th><th>Order ID</th><th>วันที่</th><th>สถานะ</th><th class="num-cell">ลูกหนี้ระบบขาย</th><th>วันที่ชำระ</th><th class="num-cell">ยอดที่ชำระ</th><th class="num-cell">ยอดยกเลิก</th><th class="num-cell">ยอดReturn/Refund</th><th class="num-cell">ผลต่าง</th><th>สถานะชำระ</th></tr></thead><tbody>';
+  var limit=parseInt(document.getElementById('ar-limit').value);
+  var startNo=(arPage-1)*limit+1;
+  data.forEach(function(r,i){
+    var diff=r.diff!==null?parseFloat(r.diff):null;
+    var cancelType=(r.cancel_type||'').toUpperCase();
+    var statusHtml='';
+    if(!r.settled_date){statusHtml='<span class="badge badge-warning">รอชำระ</span>';}
+    else if(diff===0){statusHtml='<span class="badge badge-success">ชำระครบ</span>';}
+    else if(diff!==null){statusHtml='<span class="badge badge-danger">ค้างชำระ</span>';}
+    else{statusHtml='<span class="badge badge-secondary">—</span>';}
+    var orderBadge=getStatusBadge(r.order_status);
+    if(cancelType==='CANCEL') orderBadge+=' <span class="badge badge-danger">ยกเลิก</span>';
+    else if(cancelType.includes('RETURN')||cancelType.includes('REFUND')) orderBadge+=' <span class="badge badge-warning">คืนสินค้า</span>';
+    html+='<tr><td class="row-no">'+(startNo+i)+'</td><td><span class="order-link" onclick="viewOrder(\''+r.order_id+'\')">'+r.order_id+'</span></td><td style="font-size:13px;color:var(--text2)">'+(r.order_date||'—')+'</td><td>'+orderBadge+'</td><td class="num-cell num-gold">'+fmt(r.ar_amount)+'</td><td style="font-size:13px;color:var(--text2)">'+(r.settled_date||'—')+'</td><td class="num-cell num-pos">'+fmt(r.total_revenue)+'</td><td class="num-cell">'+(r.cancel_total>0?'<span class="num-neg">'+fmt(r.cancel_total)+'</span>':'—')+'</td><td class="num-cell">'+(r.return_total>0?fmt(r.return_total):'—')+'</td><td class="num-cell" style="font-weight:600;color:'+(diff===0?'var(--success)':diff===null?'var(--text3)':'var(--danger)')+'">'+(diff!==null?fmt(diff):'—')+'</td><td>'+statusHtml+'</td></tr>';
+  });
+  html+='</tbody></table>';
+  document.getElementById('ar-table').innerHTML=html;
+  var match=(result.total||'').match(/\/(\d+)/);
+  var totalCount=match?parseInt(match[1]):data.length;
+  arTotalPages=Math.ceil(totalCount/limit);
+  document.getElementById('ar-count').textContent='ทั้งหมด '+totalCount.toLocaleString()+' รายการ';
+  renderARPagination(totalCount);
+}
+function renderARPagination(totalCount){
+  var limit=parseInt(document.getElementById('ar-limit').value);
+  var start=(arPage-1)*limit+1,end=Math.min(arPage*limit,totalCount);
+  var html='<div class="page-info">แสดง '+start+'–'+end+' จาก '+totalCount.toLocaleString()+' รายการ</div><div class="page-btns">';
+  html+='<button onclick="loadAR(1)" '+(arPage===1?'disabled':'')+'>«</button>';
+  html+='<button onclick="loadAR('+(arPage-1)+')" '+(arPage===1?'disabled':'')+'>‹</button>';
+  var s=Math.max(1,arPage-2),e=Math.min(arTotalPages,s+4);
+  for(var i=s;i<=e;i++) html+='<button onclick="loadAR('+i+')" class="'+(i===arPage?'active':'')+'">'+i+'</button>';
+  html+='<button onclick="loadAR('+(arPage+1)+')" '+(arPage===arTotalPages?'disabled':'')+'>›</button>';
+  html+='<button onclick="loadAR('+arTotalPages+')" '+(arPage===arTotalPages?'disabled':'')+'>»</button></div>';
+  document.getElementById('ar-pagination').innerHTML=html;
+}
+
+// ✅ FIX 3C: RECV RECONCILE (กระทบยอดชำระ)
+var rrPage=1,rrTotalPages=1;
+
+function loadRR(page){
+  rrPage=page;
+  var params={taxId:currentTaxId,page:page,limit:parseInt(document.getElementById('rr-limit').value),search:document.getElementById('search-rr').value.trim(),dateFrom:document.getElementById('rr-date-from').value,dateTo:document.getElementById('rr-date-to').value};
+  document.getElementById('rr-table').innerHTML='<div class="loading">กำลังโหลด</div>';
+  google.script.run.withSuccessHandler(renderRR).withFailureHandler(function(e){document.getElementById('rr-table').innerHTML='<div class="empty">'+e.message+'</div>';}).getReceivableReconcile(params);
+}
+function clearRR(){document.getElementById('search-rr').value='';document.getElementById('rr-date-from').value='';document.getElementById('rr-date-to').value='';loadRR(1);}
+function renderRR(result){
+  if(!result.success){document.getElementById('rr-table').innerHTML='<div class="empty">'+result.message+'</div>';return;}
+  var data=result.data;
+  if(!data||data.length===0){document.getElementById('rr-table').innerHTML='<div class="empty">ไม่พบข้อมูล</div>';document.getElementById('rr-stats').style.display='none';document.getElementById('rr-stats2').style.display='none';return;}
+
+  var html='<table><thead><tr><th>#</th><th>Order ID</th><th>Order Date</th><th>Settled Time</th><th class="num-cell">Total Revenue</th><th class="num-cell">ลูกหนี้ขาย</th><th>สถานะ</th><th class="num-cell">ไม่รวมยกเลิก</th><th class="num-cell">เฉพาะยกเลิก</th><th class="num-cell">ยกเลิกได้เงิน</th><th class="num-cell">ยกเลิกหักได้เงิน</th><th class="num-cell">Return</th><th class="num-cell">Returnได้เงิน</th><th class="num-cell">Returnหักได้เงิน</th><th class="num-cell">ผลต่าง</th></tr></thead><tbody>';
+  var limit=parseInt(document.getElementById('rr-limit').value);
+  var startNo=(rrPage-1)*limit+1;
+
+  data.forEach(function(r,i){
+    var ct=r.cancellation_return_type||'';
+    var badge=ct==='Cancel'?'<span class="badge badge-danger">ยกเลิก</span>':ct==='Return/Refund'?'<span class="badge badge-warning">คืนสินค้า</span>':'<span class="badge badge-success">ปกติ</span>';
+    var diff=parseFloat(r.diff_sales_vs_payment)||0;
+    html+='<tr><td class="row-no">'+(startNo+i)+'</td><td><span class="order-link" onclick="viewOrder(\''+r.order_id+'\')">'+r.order_id+'</span></td><td style="font-size:13px;color:var(--text2)">'+(r.created_time||'—')+'</td><td style="font-size:13px;color:var(--text2)">'+(r.order_settled_time||'—')+'</td><td class="num-cell">'+fmt(r.total_revenue)+'</td><td class="num-cell num-gold">'+fmt(r.tiktok_receivable)+'</td><td>'+badge+'</td><td class="num-cell num-pos">'+fmt(r.receivable_ex_cancel)+'</td><td class="num-cell">'+(parseFloat(r.receivable_cancel_only)>0?'<span class="num-neg">'+fmt(r.receivable_cancel_only)+'</span>':fmt(r.receivable_cancel_only))+'</td><td class="num-cell">'+fmt(r.cancel_but_paid)+'</td><td class="num-cell">'+fmt(r.cancel_net)+'</td><td class="num-cell">'+(parseFloat(r.return_refund_amount)>0?'<span class="num-neg">'+fmt(r.return_refund_amount)+'</span>':fmt(r.return_refund_amount))+'</td><td class="num-cell">'+fmt(r.return_but_paid)+'</td><td class="num-cell">'+fmt(r.return_net)+'</td><td class="num-cell" style="font-weight:600;color:'+(diff===0?'var(--success)':'var(--danger)')+'">'+fmt(diff)+'</td></tr>';
+  });
+  html+='</tbody></table>';
+  document.getElementById('rr-table').innerHTML=html;
+
+  var match=(result.total||'').match(/\/(\d+)/);
+  var totalCount=match?parseInt(match[1]):data.length;
+  rrTotalPages=Math.ceil(totalCount/limit);
+  document.getElementById('rr-count').textContent='ทั้งหมด '+totalCount.toLocaleString()+' รายการ';
+  renderRRPagination(totalCount);
+
+  if(result.stats){
+    var s=result.stats;
+    document.getElementById('rr-total-revenue').textContent=fmt(s.total_revenue);
+    document.getElementById('rr-ar').textContent=fmt(s.tiktok_receivable);
+    document.getElementById('rr-ex-cancel').textContent=fmt(s.receivable_ex_cancel);
+    document.getElementById('rr-diff').textContent=fmt(s.diff_sales_vs_payment);
+    document.getElementById('rr-cancel-only').textContent=fmt(s.receivable_cancel_only);
+    document.getElementById('rr-cancel-paid').textContent=fmt(s.cancel_but_paid);
+    document.getElementById('rr-return').textContent=fmt(s.return_refund_amount);
+    document.getElementById('rr-return-net').textContent=fmt(s.return_net);
+    document.getElementById('rr-stats').style.display='grid';
+    document.getElementById('rr-stats2').style.display='grid';
+  }
+}
+
+function renderRRPagination(totalCount){
+  var limit=parseInt(document.getElementById('rr-limit').value);
+  var start=(rrPage-1)*limit+1,end=Math.min(rrPage*limit,totalCount);
+  var html='<div class="page-info">แสดง '+start+'–'+end+' จาก '+totalCount.toLocaleString()+' รายการ</div><div class="page-btns">';
+  html+='<button onclick="loadRR(1)" '+(rrPage===1?'disabled':'')+'>«</button>';
+  html+='<button onclick="loadRR('+(rrPage-1)+')" '+(rrPage===1?'disabled':'')+'>‹</button>';
+  var s=Math.max(1,rrPage-2),e=Math.min(rrTotalPages,s+4);
+  for(var i=s;i<=e;i++) html+='<button onclick="loadRR('+i+')" class="'+(i===rrPage?'active':'')+'">'+i+'</button>';
+  html+='<button onclick="loadRR('+(rrPage+1)+')" '+(rrPage===rrTotalPages?'disabled':'')+'>›</button>';
+  html+='<button onclick="loadRR('+rrTotalPages+')" '+(rrPage===rrTotalPages?'disabled':'')+'>»</button></div>';
+  document.getElementById('rr-pagination').innerHTML=html;
+}
+// ===== AR RECONCILE (กระทบยอดลูกหนี้) =====
+var arreconPage=1,arreconTotalPages=1;
+ 
+function loadARRecon(page){
+  arreconPage=page;
+  var params={taxId:currentTaxId,page:page,limit:parseInt(document.getElementById('arrecon-limit').value),search:document.getElementById('search-arrecon').value.trim(),dateFrom:document.getElementById('arrecon-date-from').value,dateTo:document.getElementById('arrecon-date-to').value};
+  document.getElementById('arrecon-table').innerHTML='<div class="loading">กำลังโหลด</div>';
+  google.script.run.withSuccessHandler(renderARRecon).withFailureHandler(function(e){document.getElementById('arrecon-table').innerHTML='<div class="empty">'+e.message+'</div>';}).getARReconData(params);
+}
+function clearARRecon(){document.getElementById('search-arrecon').value='';document.getElementById('arrecon-date-from').value='';document.getElementById('arrecon-date-to').value='';loadARRecon(1);}
+ 
+function renderARRecon(result){
+  if(!result.success){document.getElementById('arrecon-table').innerHTML='<div class="empty">'+result.message+'</div>';return;}
+  var data=result.data;
+  if(!data||data.length===0){document.getElementById('arrecon-table').innerHTML='<div class="empty">ไม่พบข้อมูล</div>';document.getElementById('arrecon-stats').style.display='none';document.getElementById('arrecon-stats2').style.display='none';return;}
+  if(result.stats){
+    var s=result.stats;
+    document.getElementById('ars-ar-total').textContent=fmt(s.ar_total);
+    document.getElementById('ars-total-paid').textContent=fmt(s.total_paid);
+    document.getElementById('ars-unpaid').textContent=fmt(s.unpaid);
+    document.getElementById('ars-ar-remaining').textContent=fmt(s.ar_remaining);
+    document.getElementById('ars-cancel-total').textContent=fmt(s.cancel_total);
+    document.getElementById('ars-cancel-paid').textContent=fmt(s.cancel_paid);
+    document.getElementById('ars-cancel-unpaid').textContent=fmt(s.cancel_unpaid);
+    document.getElementById('arrecon-stats').style.display='grid';
+    document.getElementById('arrecon-stats2').style.display='grid';
+  }
+  var html='<table><thead><tr><th>#</th><th>Order ID</th><th>Order Date</th><th>สถานะ</th><th>Cancellation Type</th><th class="num-cell">ลูกหนี้ระบบขาย</th><th>วันที่ชำระ</th><th class="num-cell">ยอดที่ชำระ</th><th class="num-cell">ผลต่าง</th><th>สถานะชำระ</th></tr></thead><tbody>';
+  var limit=parseInt(document.getElementById('arrecon-limit').value);
+  var startNo=(arreconPage-1)*limit+1;
+  data.forEach(function(r,i){
+    var ct=r.cancellation_return_type||'';
+    var ctBadge=ct==='Cancel'?'<span class="badge badge-danger">ยกเลิก</span>':ct==='Return/Refund'?'<span class="badge badge-warning">คืนสินค้า</span>':ct?'<span class="badge badge-secondary">'+ct+'</span>':'<span class="badge badge-success">ปกติ</span>';
+    var diff=parseFloat(r.diff)||0;
+    var payBadge=r.payment_status==='ชำระแล้ว'?'<span class="badge badge-success">ชำระแล้ว</span>':'<span class="badge badge-warning">ยังไม่ชำระ</span>';
+    var diffColor=diff===0?'var(--success)':diff>0?'var(--danger)':'var(--info)';
+    html+='<tr><td class="row-no">'+(startNo+i)+'</td><td><span class="order-link" onclick="viewOrder(\''+r.order_id+'\')">'+r.order_id+'</span></td><td style="font-size:13px;color:var(--text2)">'+(r.order_date||'—')+'</td><td>'+getStatusBadge(r.order_status)+'</td><td>'+ctBadge+'</td><td class="num-cell num-gold">'+fmt(r.ar_amount)+'</td><td style="font-size:13px;color:var(--text2)">'+(r.settled_date||'—')+'</td><td class="num-cell num-pos">'+fmt(r.total_paid)+'</td><td class="num-cell" style="font-weight:600;color:'+diffColor+'">'+fmt(r.diff)+'</td><td>'+payBadge+'</td></tr>';
+  });
+  html+='</tbody></table>';
+  document.getElementById('arrecon-table').innerHTML=html;
+  var match=(result.total||'').match(/\/(\d+)/);
+  var totalCount=match?parseInt(match[1]):data.length;
+  arreconTotalPages=Math.ceil(totalCount/limit);
+  document.getElementById('arrecon-count').textContent='ทั้งหมด '+totalCount.toLocaleString()+' รายการ';
+  renderARReconPagination(totalCount);
+}
+function renderARReconPagination(totalCount){
+  var limit=parseInt(document.getElementById('arrecon-limit').value);
+  var start=(arreconPage-1)*limit+1,end=Math.min(arreconPage*limit,totalCount);
+  var html='<div class="page-info">แสดง '+start+'–'+end+' จาก '+totalCount.toLocaleString()+' รายการ</div><div class="page-btns">';
+  html+='<button onclick="loadARRecon(1)" '+(arreconPage===1?'disabled':'')+'>«</button>';
+  html+='<button onclick="loadARRecon('+(arreconPage-1)+')" '+(arreconPage===1?'disabled':'')+'>‹</button>';
+  var s=Math.max(1,arreconPage-2),e=Math.min(arreconTotalPages,s+4);
+  for(var i=s;i<=e;i++) html+='<button onclick="loadARRecon('+i+')" class="'+(i===arreconPage?'active':'')+'">'+i+'</button>';
+  html+='<button onclick="loadARRecon('+(arreconPage+1)+')" '+(arreconPage===arreconTotalPages?'disabled':'')+'>›</button>';
+  html+='<button onclick="loadARRecon('+arreconTotalPages+')" '+(arreconPage===arreconTotalPages?'disabled':'')+'>»</button></div>';
+  document.getElementById('arrecon-pagination').innerHTML=html;
+}
+
+// ===== COMPANY SELECTOR =====
+
+function loadCompanyList() {
+  var savedTaxId = sessionStorage.getItem('taxId');
+  var savedName = sessionStorage.getItem('companyName');
+  if (savedTaxId) {
+    selectCompany(savedTaxId, savedName);
+    return;
+  }
+  google.script.run
+    .withSuccessHandler(renderCompanyList)
+    .withFailureHandler(function(e) {
+      document.getElementById('company-list').innerHTML = '<div class="empty">โหลดไม่สำเร็จ: ' + e.message + '</div>';
+    })
+    .getCompanyList();
+}
+
+function renderCompanyList(result) {
+  var el = document.getElementById('company-list');
+  if (!result.success || !result.data || result.data.length === 0) {
+    el.innerHTML = '<div class="empty" style="padding:20px;font-size:13px;">ยังไม่มีกิจการ กรุณาสร้างกิจการใหม่</div>';
+    return;
+  }
+  var html = '';
+  result.data.forEach(function(c) {
+    var tid = c.tax_id;
+    var cname = (c.company_name_th||'').replace(/'/g,"\'");
+    html += '<div onclick="selectCompany(\''+tid+'\',\''+cname+'\')" style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:white;border:1px solid var(--border);border-radius:var(--radius-md);margin-bottom:10px;cursor:pointer;transition:all 0.15s;" onmouseover="this.style.borderColor=\'var(--gold)\';this.style.background=\'var(--gold-bg)\'" onmouseout="this.style.borderColor=\'var(--border)\';this.style.background=\'white\'">';
+    html += '<div style="width:44px;height:44px;background:var(--dark2);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">';
+    html += '<svg width="22" height="22" fill="none" stroke="var(--gold-light)" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>';
+    html += '</div>';
+    html += '<div style="flex:1;min-width:0;">';
+    html += '<div style="font-size:14px;font-weight:600;color:var(--text1);">' + (c.company_name_th||'—') + '</div>';
+    html += '<div style="font-size:12px;color:var(--text3);margin-top:2px;">เลขภาษี: ' + tid + '</div>';
+    html += '</div>';
+    html += '<svg width="16" height="16" fill="none" stroke="var(--text3)" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>';
+    html += '</div>';
+  });
+  el.innerHTML = html;
+}
+
+function selectCompany(taxId, companyName) {
+  currentTaxId = taxId;
+  sessionStorage.setItem('taxId', taxId);
+  sessionStorage.setItem('companyName', companyName);
+  document.querySelector('.logo-name').textContent = companyName || 'BKKACCOUNTING';
+
+  // Reset variables
+  selectedOrders = {};
+  selectedSettlements = {};
+  selectedEarnings = {};
+  drData = null;
+  srData = null;
+  arbAllData = null;
+
+  // Reset tables ทั้งหมด
+  var tables = [
+    'orders-table','settlement-table','arrecon-table','rr-table',
+    'ar-table','arb-table','reconcile-table','arrecon-table'
+  ];
+  tables.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = '<div class="empty">กดค้นหาเพื่อโหลดข้อมูล</div>';
+  });
+
+  // Reset special tables
+  ['sr-table','dr-table'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = '<div class="empty">เลือกช่วงวันที่แล้วกดค้นหา</div>';
+  });
+
+  // Reset report table
+  var rptTable = document.getElementById('report-table');
+  if (rptTable) rptTable.innerHTML = '<div class="loading">กำลังโหลด</div>';
+  var rptCard = document.getElementById('report-preview-card');
+  if (rptCard) rptCard.style.display = 'none';
+
+  // Reset stats ทั้งหมด
+  var stats = [
+    'orders-stats','arrecon-stats','arrecon-stats2',
+    'rr-stats','rr-stats2','arb-stats','arb-stats2',
+    'sr-report-header'
+  ];
+  stats.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.style.display = 'none';
+  });
+
+  // Reset pagination
+  ['pagination','settlement-pagination','ar-pagination',
+   'arrecon-pagination','rr-pagination','arb-pagination'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = '';
+  });
+
+  // Reset counts
+  ['orders-count','settlement-count','ar-count',
+   'arrecon-count','rr-count','arb-count'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = '';
+  });
+
+  document.getElementById('company-screen').style.display = 'none';
+  document.getElementById('app-sidebar').style.display = 'flex';
+  document.getElementById('app-main').style.display = 'flex';
+}
+function showCreateCompany() {
+  document.getElementById('create-company-modal').style.display = 'flex';
+  document.getElementById('create-company-error').style.display = 'none';
+  document.getElementById('new-tax-id').value = '';
+  document.getElementById('new-name-th').value = '';
+  document.getElementById('new-name-en').value = '';
+  document.getElementById('new-branch-name').value = 'สำนักงานใหญ่';
+  document.getElementById('new-branch-code').value = '0000';
+  document.getElementById('new-phone').value = '';
+  document.getElementById('new-email').value = '';
+  document.getElementById('new-address').value = '';
+  document.getElementById('new-is-vat').checked = true;
+}
+
+function hideCreateCompany() {
+  document.getElementById('create-company-modal').style.display = 'none';
+}
+
+function createCompany() {
+  var taxId = document.getElementById('new-tax-id').value.trim();
+  var nameTh = document.getElementById('new-name-th').value.trim();
+  if (!taxId || taxId.length < 13) { showCreateError('กรุณากรอกเลขประจำตัวผู้เสียภาษี 13 หลักให้ครบ'); return; }
+  if (!nameTh) { showCreateError('กรุณากรอกชื่อบริษัท (ไทย)'); return; }
+  document.getElementById('create-btn').textContent = 'กำลังสร้าง...';
+  document.getElementById('create-btn').disabled = true;
+  var data = {
+    tax_id: taxId,
+    company_name_th: nameTh,
+    company_name_en: document.getElementById('new-name-en').value.trim(),
+    branch_name: document.getElementById('new-branch-name').value.trim(),
+    branch_code: document.getElementById('new-branch-code').value.trim(),
+    phone: document.getElementById('new-phone').value.trim(),
+    email: document.getElementById('new-email').value.trim(),
+    address: document.getElementById('new-address').value.trim(),
+    is_vat: document.getElementById('new-is-vat').checked
+  };
+  google.script.run
+    .withSuccessHandler(function(r) {
+      document.getElementById('create-btn').textContent = 'สร้างกิจการ';
+      document.getElementById('create-btn').disabled = false;
+      if (r.success) {
+        hideCreateCompany();
+        selectCompany(data.tax_id, data.company_name_th);
+      } else {
+        showCreateError(r.message);
+      }
+    })
+    .withFailureHandler(function(e) {
+      document.getElementById('create-btn').textContent = 'สร้างกิจการ';
+      document.getElementById('create-btn').disabled = false;
+      showCreateError(e.message);
+    })
+    .createCompany(data);
+}
+
+function showCreateError(msg) {
+  var el = document.getElementById('create-company-error');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+// โหลด company list ตอนเปิดหน้า
+loadCompanyList();
+
+
+// ===== UPLOAD LOG =====
+function loadUploadLog(uploadType, containerId, listId) {
+  document.getElementById(containerId).style.display = 'block';
+  document.getElementById(listId).innerHTML = '<div class="loading">กำลังโหลด</div>';
+  google.script.run
+    .withSuccessHandler(function(result) {
+      renderUploadLog(result, listId);
+    })
+    .withFailureHandler(function(e) {
+      document.getElementById(listId).innerHTML = '<div class="empty">โหลดไม่สำเร็จ</div>';
+    })
+    .getUploadLogs({ taxId: currentTaxId, uploadType: uploadType });
+}
+
+function renderUploadLog(result, listId) {
+  var el = document.getElementById(listId);
+  if (!result.success || !result.data || result.data.length === 0) {
+    el.innerHTML = '<div class="empty" style="padding:16px;font-size:13px;">ยังไม่มีประวัติการอัปโหลด</div>';
+    return;
+  }
+  var html = '<table style="font-size:13px;width:100%;border-collapse:collapse;margin-top:8px;">';
+  html += '<thead><tr><th style="text-align:left;padding:8px 12px;background:var(--surface);border-bottom:2px solid var(--border);font-size:11px;color:var(--text3);text-transform:uppercase;">วันที่อัปโหลด</th><th style="text-align:left;padding:8px 12px;background:var(--surface);border-bottom:2px solid var(--border);font-size:11px;color:var(--text3);text-transform:uppercase;">เดือน/ปี</th><th style="text-align:left;padding:8px 12px;background:var(--surface);border-bottom:2px solid var(--border);font-size:11px;color:var(--text3);text-transform:uppercase;">Sheet ID</th><th style="text-align:right;padding:8px 12px;background:var(--surface);border-bottom:2px solid var(--border);font-size:11px;color:var(--text3);text-transform:uppercase;">จำนวนแถว</th><th style="text-align:right;padding:8px 12px;background:var(--surface);border-bottom:2px solid var(--border);font-size:11px;color:var(--text3);text-transform:uppercase;">จำนวน Order</th></tr></thead><tbody>';
+  result.data.forEach(function(r, i) {
+    var d = new Date(r.uploaded_at);
+    var dateStr = d.toLocaleDateString('th-TH') + ' ' + d.toLocaleTimeString('th-TH', {hour:'2-digit',minute:'2-digit'});
+    var bg = i === 0 ? 'background:var(--gold-bg);' : '';
+    html += '<tr style="' + bg + '">';
+    html += '<td style="padding:8px 12px;border-bottom:1px solid var(--border);color:var(--text2);">' + dateStr + (i===0?' <span class="badge badge-gold" style="font-size:10px;">ล่าสุด</span>':'') + '</td>';
+    html += '<td style="padding:8px 12px;border-bottom:1px solid var(--border);font-weight:600;">' + (r.month_year||'—') + '</td>';
+    html += '<td style="padding:8px 12px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px;color:var(--text3);">' + (r.sheet_id ? r.sheet_id.substring(0,20)+'...' : '—') + '</td>';
+    html += '<td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:right;font-family:var(--mono);">' + (r.total_rows||0).toLocaleString() + '</td>';
+    html += '<td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:right;font-family:var(--mono);color:var(--gold-dim);font-weight:600;">' + (r.total_orders||0).toLocaleString() + '</td>';
+    html += '</tr>';
+  });
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+// โหลด log ตอนเปิดหน้า upload
+function initUploadLogs() {
+  loadUploadLog('orders', 'orders-upload-log', 'orders-log-list');
+  loadUploadLog('settlement', 'settlement-upload-log', 'settlement-log-list');
+  loadUploadLog('earnings', 'earnings-upload-log', 'earnings-log-list');
+}
+
+
+// ===== SETTLEMENT SUMMARY REPORT =====
+var srData = null;
+
+function loadSettlementReport() {
+  var dateFrom = document.getElementById('sr-date-from').value;
+  var dateTo = document.getElementById('sr-date-to').value;
+  document.getElementById('sr-table').innerHTML = '<div class="loading">กำลังโหลด</div>';
+  google.script.run
+    .withSuccessHandler(renderSettlementReport)
+    .withFailureHandler(function(e) {
+      document.getElementById('sr-table').innerHTML = '<div class="empty">เกิดข้อผิดพลาด: ' + e.message + '</div>';
+    })
+    .getSettlementSummaryReport({ taxId: currentTaxId, dateFrom: dateFrom||null, dateTo: dateTo||null });
+}
+
+function clearSR() {
+  document.getElementById('sr-date-from').value = '';
+  document.getElementById('sr-date-to').value = '';
+  document.getElementById('sr-table').innerHTML = '<div class="empty">เลือกช่วงวันที่แล้วกดค้นหา</div>';
+  document.getElementById('sr-report-header').style.display = 'none';
+  srData = null;
+}
+
+function renderSettlementReport(result) {
+  if (!result.success || !result.data || result.data.length === 0) {
+    document.getElementById('sr-table').innerHTML = '<div class="empty">ไม่พบข้อมูล</div>';
+    return;
+  }
+  srData = result;
+
+  // แสดง header บริษัท
+  google.script.run.withSuccessHandler(function(r) {
+    var s = r.success ? r.data : {};
+    document.getElementById('sr-company-th').textContent = s.company_name_th || '';
+    document.getElementById('sr-company-en').textContent = s.company_name_en || '';
+    var dateFrom = document.getElementById('sr-date-from').value;
+    var dateTo = document.getElementById('sr-date-to').value;
+    document.getElementById('sr-period').textContent = 'Period: ' + (dateFrom||'') + ' ถึง ' + (dateTo||'');
+    document.getElementById('sr-report-header').style.display = 'block';
+  }).getCompanySettings(currentTaxId);
+
+  var data = result.data;
+  var total = result.total;
+
+  var html = '<table><thead><tr>';
+  var cols = ['Date','Settlement Amount','Total Revenue','Subtotal After Seller Disc','Subtotal Before Disc','Seller Discounts','Refund Subtotal','Total Fees','Adjustment','Additional Discount'];
+  cols.forEach(function(c,i){ html += '<th'+(i>0?' class="num-cell"':'')+'>'+c+'</th>'; });
+  html += '</tr></thead><tbody>';
+
+  // แถวรวมบนสุด
+  html += '<tr style="background:var(--dark2);color:var(--gold-light);font-weight:700;">';
+  html += '<td style="padding:12px 14px;font-weight:700;">รวมทั้งหมด</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">'+fmt(total.total_settlement_amount)+'</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">'+fmt(total.total_revenue)+'</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">'+fmt(total.subtotal_after_seller)+'</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">'+fmt(total.subtotal_before)+'</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">'+fmt(total.seller_discounts)+'</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">'+fmt(total.refund_subtotal)+'</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">'+fmt(total.total_fees)+'</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">'+fmt(total.adjustment_amount)+'</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">'+fmt(total.additional_discount)+'</td>';
+  html += '</tr>';
+
+  // รายละเอียดรายวัน
+  data.forEach(function(r) {
+    html += '<tr>';
+    html += '<td>'+( r.settled_date||'—')+'</td>';
+    html += '<td class="num-cell num-pos">'+fmt(r.total_settlement_amount)+'</td>';
+    html += '<td class="num-cell">'+fmt(r.total_revenue)+'</td>';
+    html += '<td class="num-cell">'+fmt(r.subtotal_after_seller)+'</td>';
+    html += '<td class="num-cell">'+fmt(r.subtotal_before)+'</td>';
+    html += '<td class="num-cell num-neg">'+fmt(r.seller_discounts)+'</td>';
+    html += '<td class="num-cell num-neg">'+fmt(r.refund_subtotal)+'</td>';
+    html += '<td class="num-cell num-neg">'+fmt(r.total_fees)+'</td>';
+    html += '<td class="num-cell">'+fmt(r.adjustment_amount)+'</td>';
+    html += '<td class="num-cell">'+fmt(r.additional_discount)+'</td>';
+    html += '</tr>';
+  });
+  html += '</tbody></table>';
+  document.getElementById('sr-table').innerHTML = html;
+}
+
+function exportSettlementExcel() {
+  if (!srData) { alert('กรุณาโหลดข้อมูลก่อน'); return; }
+  var data = srData.data, total = srData.total;
+  var rows = [];
+  rows.push([document.getElementById('sr-company-th').textContent]);
+  rows.push([document.getElementById('sr-company-en').textContent]);
+  rows.push(['Settlement Summary Report / รายงานสรุปการชำระเงิน']);
+  rows.push([document.getElementById('sr-period').textContent]);
+  rows.push([]);
+  rows.push(['Date','Settlement Amount','Total Revenue','Subtotal After Seller Disc','Subtotal Before Disc','Seller Discounts','Refund Subtotal','Total Fees','Adjustment','Additional Discount']);
+  rows.push(['รวม',total.total_settlement_amount,total.total_revenue,total.subtotal_after_seller,total.subtotal_before,total.seller_discounts,total.refund_subtotal,total.total_fees,total.adjustment_amount,total.additional_discount]);
+  data.forEach(function(r){
+    rows.push([r.settled_date,r.total_settlement_amount,r.total_revenue,r.subtotal_after_seller,r.subtotal_before,r.seller_discounts,r.refund_subtotal,r.total_fees,r.adjustment_amount,r.additional_discount]);
+  });
+  var csv = rows.map(function(row){
+    return row.map(function(cell){ var v=cell===null||cell===undefined?'':cell; return '"'+String(v).replace(/"/g,'""')+'"'; }).join(',');
+  }).join('\n');
+  var blob = new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a'); a.href=url; a.download='settlement_summary_'+new Date().toISOString().slice(0,10)+'.csv'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function exportSettlementPDF() {
+  if (!srData) { alert('กรุณาโหลดข้อมูลก่อน'); return; }
+  var style = document.createElement('style');
+  style.id = 'sr-print-style';
+  style.innerHTML = '@page{size:A4 landscape;margin:10mm 8mm 15mm 8mm;@bottom-right{content:"หน้า " counter(page) " / " counter(pages);font-size:8px;}}@media print{body *{visibility:hidden;}#section-settlement-report,#section-settlement-report *{visibility:visible;}#section-settlement-report{position:absolute;left:0;top:0;width:100%;}.toolbar,.btn,.card-header>div:last-child{display:none!important;}.card{box-shadow:none!important;border:none!important;}.card-body{padding:8px!important;}.report-company-header{padding:4px!important;margin-bottom:6px!important;border-bottom:2px solid #1A1810;}.report-company-name{font-size:11px!important;font-weight:700;}.report-company-en{font-size:9px!important;}.report-title{font-size:10px!important;font-weight:700;margin-top:4px;}.report-period{font-size:8px!important;}.table-wrap{overflow:visible!important;}table{width:100%;border-collapse:collapse;font-size:7.5px;page-break-inside:auto;}thead{display:table-header-group;}thead th{background:#1A1810!important;color:white!important;padding:4px!important;font-size:7px!important;white-space:nowrap;border:1px solid #333!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}tbody td{padding:3px 4px!important;font-size:7.5px!important;border:1px solid #ddd!important;}tbody tr{page-break-inside:avoid;}tbody tr:first-child td{background:#1A1810!important;color:#E8AE1A!important;font-weight:700!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}}';
+  document.head.appendChild(style);
+  window.print();
+  setTimeout(function(){ var el=document.getElementById('sr-print-style'); if(el) el.remove(); },1500);
+}
+
+
+// ===== ใบกำกับภาษีอย่างย่อ =====
+function printTaxInvoice() {
+  if (!currentOrderData || !currentOrderData.length) { alert('ไม่พบข้อมูลออเดอร์'); return; }
+  var rows = currentOrderData;
+  var r = rows[0];
+
+  // ดึงข้อมูลบริษัทแล้วพิมพ์
+  google.script.run.withSuccessHandler(function(res) {
+    var co = res.success ? res.data : {};
+
+    // Header บริษัท
+    document.getElementById('ti-company-th').textContent = co.company_name_th || '';
+    document.getElementById('ti-branch').textContent = (co.branch_name || '') + (co.branch_code ? ' สาขา ' + co.branch_code : '');
+    document.getElementById('ti-address').textContent = co.address || '';
+    document.getElementById('ti-tax-id').textContent = 'เลขผู้เสียภาษี: ' + (co.tax_id || '');
+
+    // เลขที่ใบกำกับ
+    document.getElementById('ti-invoice-no').textContent = 'TT-' + (r.order_id || currentOrderId);
+    document.getElementById('ti-staff').textContent = document.getElementById('edit-staff') ? document.getElementById('edit-staff').value : 'C001';
+    document.getElementById('ti-date').textContent = r.created_time || '';
+
+    // รายการสินค้า
+    var tbody = document.getElementById('ti-items');
+    var itemsHtml = '';
+    var gross = 0;
+    rows.forEach(function(item) {
+      var qty = parseFloat(item.quantity) || 1;
+      var price = parseFloat(item.sku_unit_original_price) || 0;
+      var subtotal = qty * price;
+      gross += subtotal;
+      itemsHtml += '<tr>';
+      itemsHtml += '<td style="padding:2px 0;">' + (item.seller_sku || '—') + '</td>';
+      itemsHtml += '<td style="text-align:center;">' + qty + '</td>';
+      itemsHtml += '<td style="text-align:right;">' + price.toLocaleString('th-TH',{minimumFractionDigits:2}) + '</td>';
+      itemsHtml += '<td style="text-align:right;">' + subtotal.toLocaleString('th-TH',{minimumFractionDigits:2}) + '</td>';
+      itemsHtml += '</tr>';
+    });
+    tbody.innerHTML = itemsHtml;
+
+    // ยอดรวม
+    var discount = parseFloat(document.getElementById('edit-discount') ? document.getElementById('edit-discount').value : 0) || 0;
+    var shipping = parseFloat(r.shipping_per_order) || 0;
+    var net = gross - discount + shipping;
+    var vat = Math.round(net * 7 / 107 * 100) / 100;
+    var exvat = Math.round((net - vat) * 100) / 100;
+
+    document.getElementById('ti-subtotal').textContent = gross.toLocaleString('th-TH',{minimumFractionDigits:2});
+    document.getElementById('ti-shipping').textContent = shipping.toLocaleString('th-TH',{minimumFractionDigits:2});
+    document.getElementById('ti-discount').textContent = discount.toLocaleString('th-TH',{minimumFractionDigits:2});
+    document.getElementById('ti-vat').textContent = vat.toLocaleString('th-TH',{minimumFractionDigits:2});
+    document.getElementById('ti-exvat').textContent = exvat.toLocaleString('th-TH',{minimumFractionDigits:2});
+    document.getElementById('ti-total').textContent = net.toLocaleString('th-TH',{minimumFractionDigits:2});
+
+    // พิมพ์
+    var style = document.createElement('style');
+    style.id = 'ti-print-style';
+    style.innerHTML = '@page{size:80mm auto;margin:0;}@media print{body *{visibility:hidden!important;}#tax-invoice-print,#tax-invoice-print *{visibility:visible!important;}#tax-invoice-print{display:block!important;position:fixed;left:0;top:0;width:80mm;}}';
+    document.head.appendChild(style);
+    window.print();
+    setTimeout(function() {
+      var el = document.getElementById('ti-print-style');
+      if (el) el.remove();
+    }, 1500);
+
+  }).getCompanySettings(currentTaxId);
+}
+
+
+// ===== DAILY RECONCILE REPORT =====
+var drData = null;
+
+function loadDailyRecon() {
+  var dateFrom = document.getElementById('dr-date-from').value;
+  var dateTo = document.getElementById('dr-date-to').value;
+  if (!dateFrom || !dateTo) { alert('กรุณาเลือกช่วงวันที่'); return; }
+  document.getElementById('dr-table').innerHTML = '<div class="loading">กำลังโหลด</div>';
+  google.script.run
+    .withSuccessHandler(renderDailyRecon)
+    .withFailureHandler(function(e) {
+      document.getElementById('dr-table').innerHTML = '<div class="empty">เกิดข้อผิดพลาด: ' + e.message + '</div>';
+    })
+    .getDailyReconcileReport({ taxId: currentTaxId, dateFrom: dateFrom, dateTo: dateTo });
+}
+
+function clearDR() {
+  document.getElementById('dr-date-from').value = '';
+  document.getElementById('dr-date-to').value = '';
+  document.getElementById('dr-table').innerHTML = '<div class="empty">เลือกช่วงวันที่แล้วกดค้นหา</div>';
+  drData = null;
+}
+
+function renderDailyRecon(result) {
+  if (!result.success || !result.data || !result.data.length) {
+    document.getElementById('dr-table').innerHTML = '<div class="empty">ไม่พบข้อมูล</div>';
+    return;
+  }
+  drData = result;
+  var data = result.data;
+  var total = result.total;
+ 
+  // สูตร reconciled
+  var reconciled  = Math.round((total.ar_sales    - total.cancel_net - total.return_net - total.diff) * 100) / 100;
+  var reconciled2 = Math.round((total.ar_ex_cancel - total.cancel_but_paid - total.return_net - total.diff) * 100) / 100;
+ 
+  // ผลต่างแต่ละแถว = ระบบขาย - ระบบรับชำระ
+  var d_ar         = Math.round((total.ar_sales    - total.ar_ex_cancel)     * 100) / 100;
+  var d_cancel     = Math.round((total.cancel_net  - total.cancel_but_paid)  * 100) / 100;
+  var d_return     = 0;
+  var d_shipping   = 0;
+  var d_reconciled = Math.round((reconciled - reconciled2) * 100) / 100;
+ 
+  var sH = '<table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;border:1px solid var(--border);overflow:hidden;">';
+  sH += '<thead><tr>';
+  sH += '<th style="text-align:left;padding:8px 12px;background:var(--surface2);border-bottom:2px solid var(--border);">รายการ</th>';
+  sH += '<th style="text-align:right;padding:8px 12px;background:var(--surface2);border-bottom:2px solid var(--border);">ระบบขาย (บาท)</th>';
+  sH += '<th style="text-align:right;padding:8px 12px;background:var(--surface2);border-bottom:2px solid var(--border);">ระบบรับชำระ (บาท)</th>';
+  sH += '<th style="text-align:right;padding:8px 12px;background:var(--surface2);border-bottom:2px solid var(--border);">ผลต่าง (บาท)</th>';
+  sH += '<th style="text-align:left;padding:8px 12px;background:var(--surface2);border-bottom:2px solid var(--border);">คำอธิบาย</th>';
+  sH += '</tr></thead><tbody>';
+ 
+  // แถว 1: ลูกหนี้ TikTok
+  sH += '<tr style="font-weight:600;">';
+  sH += '<td style="padding:10px 12px;border-bottom:1px solid var(--border);">ลูกหนี้ - TikTok</td>';
+  sH += '<td style="padding:10px 12px;border-bottom:1px solid var(--border);text-align:right;font-family:var(--mono);color:var(--gold-dim);">' + fmt(total.ar_sales) + '</td>';
+  sH += '<td style="padding:10px 12px;border-bottom:1px solid var(--border);text-align:right;font-family:var(--mono);color:var(--gold-dim);">' + fmt(total.ar_ex_cancel) + '</td>';
+  sH += '<td style="padding:10px 12px;border-bottom:1px solid var(--border);text-align:right;font-family:var(--mono);color:var(--danger);">' + fmt(d_ar) + '</td>';
+  sH += '<td style="padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text3);font-size:12px;">ยอดลูกหนี้ก่อนปรับปรุง</td>';
+  sH += '</tr>';
+ 
+  // แถว 2: ยกเลิก
+  sH += '<tr>';
+  sH += '<td style="padding:10px 12px 10px 24px;border-bottom:1px solid var(--border);color:var(--text2);">รายการยกเลิกที่มีผลต่อระบบรับชำระเงิน</td>';
+  sH += '<td style="padding:10px 12px;border-bottom:1px solid var(--border);text-align:right;font-family:var(--mono);">' + fmt(total.cancel_net) + '</td>';
+  sH += '<td style="padding:10px 12px;border-bottom:1px solid var(--border);text-align:right;font-family:var(--mono);">' + fmt(total.cancel_but_paid) + '</td>';
+  sH += '<td style="padding:10px 12px;border-bottom:1px solid var(--border);text-align:right;font-family:var(--mono);color:var(--danger);">' + fmt(d_cancel) + '</td>';
+  sH += '<td style="padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text3);font-size:12px;">ยกเลิกที่ต้องนำมากระทบ</td>';
+  sH += '</tr>';
+ 
+  // แถว 3: รับคืนสินค้า
+  sH += '<tr>';
+  sH += '<td style="padding:10px 12px 10px 24px;border-bottom:1px solid var(--border);color:var(--text2);">รับคืนสินค้า - TikTok</td>';
+  sH += '<td style="padding:10px 12px;border-bottom:1px solid var(--border);text-align:right;font-family:var(--mono);">' + fmt(total.return_net) + '</td>';
+  sH += '<td style="padding:10px 12px;border-bottom:1px solid var(--border);text-align:right;font-family:var(--mono);">' + fmt(total.return_net) + '</td>';
+  sH += '<td style="padding:10px 12px;border-bottom:1px solid var(--border);text-align:right;">—</td>';
+  sH += '<td style="padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text3);font-size:12px;">ยอดรับคืนตาม Settlement</td>';
+  sH += '</tr>';
+ 
+  // แถว 4: ค่าขนส่ง
+  sH += '<tr>';
+  sH += '<td style="padding:10px 12px 10px 24px;border-bottom:2px solid var(--border);color:var(--text2);">ต้นทุนค่าขนส่ง - TikTok</td>';
+  sH += '<td style="padding:10px 12px;border-bottom:2px solid var(--border);text-align:right;font-family:var(--mono);">' + fmt(total.diff) + '</td>';
+  sH += '<td style="padding:10px 12px;border-bottom:2px solid var(--border);text-align:right;font-family:var(--mono);">' + fmt(total.diff) + '</td>';
+  sH += '<td style="padding:10px 12px;border-bottom:2px solid var(--border);text-align:right;">—</td>';
+  sH += '<td style="padding:10px 12px;border-bottom:2px solid var(--border);color:var(--text3);font-size:12px;">ค่าใช้จ่ายที่ถูกหัก</td>';
+  sH += '</tr>';
+ 
+  // แถว 5: หลังปรับปรุง
+  sH += '<tr style="background:var(--gold-bg);font-weight:700;">';
+  sH += '<td style="padding:12px;">ลูกหนี้หลังปรับปรุง (Reconciled Balance)</td>';
+  sH += '<td style="padding:12px;text-align:right;font-family:var(--mono);color:var(--gold-dim);">' + fmt(reconciled) + '</td>';
+  sH += '<td style="padding:12px;text-align:right;font-family:var(--mono);color:var(--gold-dim);">' + fmt(reconciled2) + '</td>';
+  sH += '<td style="padding:12px;text-align:right;font-family:var(--mono);color:' + (d_reconciled === 0 ? 'var(--success)' : 'var(--danger)') + ';">' + (d_reconciled === 0 ? '—' : fmt(d_reconciled)) + '</td>';
+  sH += '<td style="padding:12px;color:var(--text3);font-size:12px;">ยอดหลังปรับให้ตรงกัน</td>';
+  sH += '</tr>';
+  sH += '</tbody></table>';
+ 
+  var cols = ['วันที่โอนเงิน','ลูกหนี้ในระบบรับ','ลูกหนี้ระบบขาย','ลูกหนี้รับชำระหักยกเลิก','ยอดยกเลิก','ยกเลิกแต่ได้เงิน','ยอดยกเลิกหักได้เงิน','Return/Refund หักได้เงิน','ผลต่าง','เลขที่เอกสาร','รายการบัญชี','VAT รับคืน','ยอดก่อน VAT'];
+  var html = '<div class="table-wrap"><table><thead><tr>';
+  cols.forEach(function(c, i) { html += '<th' + (i > 0 && i < 10 ? ' class="num-cell"' : '') + '>' + c + '</th>'; });
+  html += '</tr></thead><tbody>';
+ 
+  html += '<tr style="background:var(--dark2);color:var(--gold-light);font-weight:700;">';
+  html += '<td style="padding:10px 14px;">รวม</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">' + fmt(total.total_revenue) + '</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">' + fmt(total.ar_sales) + '</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">' + fmt(total.ar_ex_cancel) + '</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">' + fmt(total.cancel_total) + '</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">' + fmt(total.cancel_but_paid) + '</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">' + fmt(total.cancel_net) + '</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">' + fmt(total.return_net) + '</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">' + fmt(total.diff) + '</td>';
+  html += '<td>DNTT-รวม001</td>';
+  html += '<td style="font-size:12px;">รายงานกระทบยอดรายวัน TikTok</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">' + fmt(total.vat_return) + '</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">' + fmt(total.base_amount) + '</td>';
+  html += '</tr>';
+ 
+  data.forEach(function(r) {
+    var diff = parseFloat(r.diff) || 0;
+    html += '<tr>';
+    html += '<td style="font-size:13px;">' + (r.settled_date || '—') + '</td>';
+    html += '<td class="num-cell">' + fmt(r.total_revenue) + '</td>';
+    html += '<td class="num-cell">' + fmt(r.ar_sales) + '</td>';
+    html += '<td class="num-cell">' + fmt(r.ar_ex_cancel) + '</td>';
+    html += '<td class="num-cell">' + fmt(r.cancel_total) + '</td>';
+    html += '<td class="num-cell">' + fmt(r.cancel_but_paid) + '</td>';
+    html += '<td class="num-cell">' + fmt(r.cancel_net) + '</td>';
+    html += '<td class="num-cell">' + fmt(r.return_net) + '</td>';
+    html += '<td class="num-cell" style="font-weight:600;color:' + (diff === 0 ? 'var(--success)' : 'var(--danger)') + '">' + fmt(r.diff) + '</td>';
+    html += '<td><span class="order-link" onclick="viewDailyDetail(\'' + r.doc_no + '\',\'' + r.settled_date + '\')">' + (r.doc_no||'—') + '</span></td>';
+    html += '<td style="font-size:11px;color:var(--text3);">' + (r.description || '—') + '</td>';
+    html += '<td class="num-cell">' + fmt(r.vat_return) + '</td>';
+    html += '<td class="num-cell">' + fmt(r.base_amount) + '</td>';
+    html += '</tr>';
+  });
+  html += '</tbody></table></div>';
+  document.getElementById('dr-table').innerHTML = sH + html;
+}
+var drDetailIsoDate = '';
+
+function viewDailyDetail(docNo, settledDate) {
+  var parts = settledDate.split('/');
+  drDetailIsoDate = parts[2] + '-' + parts[1] + '-' + parts[0];
+  document.getElementById('modal-order-id').textContent = docNo;
+  document.getElementById('modal-badge').innerHTML = '<span class="badge badge-gold">' + settledDate + '</span>';
+  document.getElementById('modal-footer').innerHTML = '<button class="btn btn-outline btn-sm" onclick="closeModal()">ปิด</button>';
+  document.getElementById('modal-overlay').classList.add('show');
+  renderDailyTabs(docNo, settledDate, 1);
+}
+
+function renderDailyTabs(docNo, settledDate, activeTab) {
+  var t1 = activeTab===1;
+  var t2 = activeTab===2;
+  var tabHtml = '<div style="display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:16px;">';
+  tabHtml += '<div onclick="switchDailyTab(1,\'' + docNo + '\',\'' + settledDate + '\')" style="padding:8px 16px;font-size:13px;cursor:pointer;font-weight:' + (t1?'600':'400') + ';color:' + (t1?'var(--gold-dim)':'var(--text3)') + ';border-bottom:' + (t1?'2px solid var(--gold)':'2px solid transparent') + ';margin-bottom:-2px;">รายละเอียดออเดอร์</div>';
+  tabHtml += '<div onclick="switchDailyTab(2,\'' + docNo + '\',\'' + settledDate + '\')" style="padding:8px 16px;font-size:13px;cursor:pointer;font-weight:' + (t2?'600':'400') + ';color:' + (t2?'var(--gold-dim)':'var(--text3)') + ';border-bottom:' + (t2?'2px solid var(--gold)':'2px solid transparent') + ';margin-bottom:-2px;">รายการรับชำระ</div>';
+  tabHtml += '</div>';
+  tabHtml += '<div id="daily-tab-content"><div class="loading">กำลังโหลด</div></div>';
+  document.getElementById('modal-body').innerHTML = tabHtml;
+  if (activeTab === 1) {
+    google.script.run
+      .withSuccessHandler(renderDailyDetail)
+      .withFailureHandler(function(e) {
+        document.getElementById('daily-tab-content').innerHTML = '<div class="empty">' + e.message + '</div>';
+      })
+      .getDailyReconcileDetail({ taxId: currentTaxId, settledDate: drDetailIsoDate });
+  } else {
+    google.script.run
+      .withSuccessHandler(renderDailySettlement)
+      .withFailureHandler(function(e) {
+        document.getElementById('daily-tab-content').innerHTML = '<div class="empty">' + e.message + '</div>';
+      })
+      .getDailyReconcileSettlement({ taxId: currentTaxId, settledDate: drDetailIsoDate });
+  }
+}
+
+function switchDailyTab(tab, docNo, settledDate) {
+  renderDailyTabs(docNo, settledDate, tab);
+}
+
+function renderDailyDetail(result) {
+  if (!result.success || !result.data || !result.data.length) {
+    document.getElementById('daily-tab-content').innerHTML = '<div class="empty">ไม่พบข้อมูล</div>';
+    return;
+  }
+  var rows = result.data;
+  var sumAR = 0, sumRev = 0, sumCancel = 0, sumReturn = 0, sumDiff = 0;
+  rows.forEach(function(r) {
+    sumAR     += parseFloat(r.tiktok_receivable) || 0;
+    sumRev    += parseFloat(r.total_revenue) || 0;
+    sumCancel += parseFloat(r.receivable_cancel_only) || 0;
+    sumReturn += parseFloat(r.return_net) || 0;
+    sumDiff   += parseFloat(r.diff_sales_vs_payment) || 0;
+  });
+  var html = '<div style="margin-bottom:14px;font-size:13px;color:var(--text3);">รายการทั้งหมด ' + rows.length + ' ออเดอร์</div>';
+  html += '<div class="table-wrap"><table><thead><tr>';
+  html += '<th>#</th><th>Order ID</th><th>วันที่สั่งซื้อ</th><th>วันที่รับเงิน</th><th>สถานะ</th>';
+  html += '<th class="num-cell">ลูกหนี้ระบบขาย</th><th class="num-cell">ระบบรับชำระ</th>';
+  html += '<th class="num-cell">ยกเลิก</th><th class="num-cell">Return</th><th class="num-cell">ผลต่าง</th>';
+  html += '</tr></thead><tbody>';
+  rows.forEach(function(r, i) {
+    var ct = r.cancellation_return_type || '';
+    var badge = ct === 'Cancel' ? '<span class="badge badge-danger">ยกเลิก</span>'
+              : ct === 'Return/Refund' ? '<span class="badge badge-warning">คืนสินค้า</span>'
+              : '<span class="badge badge-success">ปกติ</span>';
+    var diff = parseFloat(r.diff_sales_vs_payment) || 0;
+    html += '<tr>';
+    html += '<td class="row-no">' + (i+1) + '</td>';
+    html += '<td><span class="order-link" onclick="closeModal();viewOrder(\'' + r.order_id + '\')">' + r.order_id + '</span></td>';
+    html += '<td style="font-size:12px;color:var(--text2);">' + (r.created_time||'—') + '</td>';
+    html += '<td style="font-size:12px;color:var(--text2);">' + (r.order_settled_time||'—') + '</td>';
+    html += '<td>' + badge + '</td>';
+    html += '<td class="num-cell num-gold">' + fmt(r.tiktok_receivable) + '</td>';
+    html += '<td class="num-cell num-pos">' + fmt(r.total_revenue) + '</td>';
+    html += '<td class="num-cell">' + (parseFloat(r.receivable_cancel_only) > 0 ? '<span class="num-neg">' + fmt(r.receivable_cancel_only) + '</span>' : '—') + '</td>';
+    html += '<td class="num-cell">' + (parseFloat(r.return_net) > 0 ? fmt(r.return_net) : '—') + '</td>';
+    html += '<td class="num-cell" style="font-weight:600;color:' + (diff===0?'var(--success)':'var(--danger)') + '">' + fmt(r.diff_sales_vs_payment) + '</td>';
+    html += '</tr>';
+  });
+  html += '<tr style="background:var(--dark2);color:var(--gold-light);font-weight:700;">';
+  html += '<td colspan="5" style="padding:10px 14px;">รวม</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">' + fmt(sumAR) + '</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">' + fmt(sumRev) + '</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">' + fmt(sumCancel) + '</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">' + fmt(sumReturn) + '</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">' + fmt(sumDiff) + '</td>';
+  html += '</tr>';
+  html += '</tbody></table></div>';
+  document.getElementById('daily-tab-content').innerHTML = html;
+}
+
+function renderDailySettlement(result) {
+  if (!result.success || !result.data || !result.data.length) {
+    document.getElementById('daily-tab-content').innerHTML = '<div class="empty">ไม่พบข้อมูล</div>';
+    return;
+  }
+  var rows = result.data;
+  var sumRev=0,sumNet=0,sumFees=0,sumAdj=0;
+  rows.forEach(function(r){
+    sumRev  += parseFloat(r.total_revenue)||0;
+    sumNet  += parseFloat(r.net_amount)||0;
+    sumFees += parseFloat(r.tiktok_fees)||0;
+    sumAdj  += parseFloat(r.adjustment)||0;
+  });
+  var html = '<div style="font-size:12px;color:var(--text3);margin-bottom:12px;">' + rows.length + ' รายการ</div>';
+  html += '<div class="table-wrap"><table><thead><tr>';
+  html += '<th>#</th><th>Order ID</th><th>Order Date</th><th>Settled Time</th>';
+  html += '<th class="num-cell">Total Revenue</th><th class="num-cell">เงินรับสุทธิ</th>';
+  html += '<th class="num-cell">ค่าธรรมเนียม TikTok</th><th class="num-cell">ปรับปรุง</th>';
+  html += '</tr></thead><tbody>';
+  rows.forEach(function(r,i){
+    html += '<tr>';
+    html += '<td class="row-no">'+(i+1)+'</td>';
+    html += '<td style="font-size:12px;font-family:var(--mono);color:var(--gold-dim);">'+r.order_id+'</td>';
+    html += '<td style="font-size:12px;color:var(--text2);">'+(r.order_date||'—')+'</td>';
+    html += '<td style="font-size:12px;color:var(--text2);">'+(r.settled_time||'—')+'</td>';
+    html += '<td class="num-cell">'+fmt(r.total_revenue)+'</td>';
+    html += '<td class="num-cell num-pos">'+fmt(r.net_amount)+'</td>';
+    html += '<td class="num-cell num-neg">'+fmt(r.tiktok_fees)+'</td>';
+    html += '<td class="num-cell">'+fmt(r.adjustment)+'</td>';
+    html += '</tr>';
+  });
+  html += '<tr style="background:var(--dark2);color:var(--gold-light);font-weight:700;">';
+  html += '<td colspan="4" style="padding:10px 14px;">รวม</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">'+fmt(sumRev)+'</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">'+fmt(sumNet)+'</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">'+fmt(sumFees)+'</td>';
+  html += '<td class="num-cell" style="color:var(--gold-light)">'+fmt(sumAdj)+'</td>';
+  html += '</tr></tbody></table></div>';
+  document.getElementById('daily-tab-content').innerHTML = html;
+}
+
+
+function exportDailyReconExcel() {
+  if (!drData) { alert('กรุณาโหลดข้อมูลก่อน'); return; }
+  var data = drData.data, total = drData.total;
+  var rows = [];
+  rows.push(['รายงานกระทบยอดรายวัน TikTok']);
+  rows.push([]);
+  rows.push(['วันที่โอนเงิน','ลูกหนี้ในระบบรับ','ลูกหนี้ระบบขาย','ลูกหนี้รับชำระหักยกเลิก','ยอดยกเลิก','ยกเลิกแต่ได้เงิน','ยอดยกเลิกหักได้เงิน','Return/Refund หักได้เงิน','ผลต่าง','เลขที่เอกสาร','รายการบัญชี','VAT รับคืน','ยอดก่อน VAT']);
+  rows.push(['รวม',total.total_revenue,total.ar_sales,total.ar_ex_cancel,total.cancel_total,total.cancel_but_paid,total.cancel_net,total.return_net,total.diff,'DNTT-รวม001','รายงานกระทบยอดรายวัน TikTok',total.vat_return,total.base_amount]);
+  data.forEach(function(r) {
+    rows.push([r.settled_date,r.total_revenue,r.ar_sales,r.ar_ex_cancel,r.cancel_total,r.cancel_but_paid,r.cancel_net,r.return_net,r.diff,r.doc_no,r.description,r.vat_return,r.base_amount]);
+  });
+  var csv = rows.map(function(row) {
+    return row.map(function(cell) {
+      var v = cell === null || cell === undefined ? '' : cell;
+      return '"' + String(v).replace(/"/g, '""') + '"';
+    }).join(',');
+  }).join('\n');
+  var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'daily_reconcile_' + new Date().toISOString().slice(0, 10) + '.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function exportDailyReconPDF() {
+  if (!drData) { alert('กรุณาโหลดข้อมูลก่อน'); return; }
+  var style = document.createElement('style');
+  style.id = 'dr-print-style';
+  style.innerHTML = '@page{size:A4 landscape;margin:8mm;}@media print{body *{visibility:hidden;}#section-dailyrecon,#section-dailyrecon *{visibility:visible;}#section-dailyrecon{position:absolute;left:0;top:0;width:100%;}.toolbar,.btn,.card-header>div:last-child{display:none!important;}.table-wrap{overflow:visible!important;}table{font-size:7px;border-collapse:collapse;width:100%;}thead th{background:#1A1810!important;color:white!important;padding:3px!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}tbody td{padding:2px 4px!important;border-bottom:1px solid #eee!important;}tbody tr:first-child td{background:#1A1810!important;color:#E8AE1A!important;font-weight:700!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}}';
+  document.head.appendChild(style);
+  window.print();
+  setTimeout(function() { var el = document.getElementById('dr-print-style'); if (el) el.remove(); }, 1500);
+}
+// ===== AR BALANCE =====
+var arbPage=1,arbTotalPages=1,arbAllData=null;
+
+function loadARBalance(page) {
+  var dateFrom = document.getElementById('arb-date-from').value;
+  var dateTo = document.getElementById('arb-date-to').value;
+  if (!dateFrom || !dateTo) { alert('กรุณาเลือกช่วงวันที่'); return; }
+  document.getElementById('arb-table').innerHTML = '<div class="loading">กำลังโหลด</div>';
+  document.getElementById('arb-stats').style.display = 'none';
+  document.getElementById('arb-stats2').style.display = 'none';
+  google.script.run
+    .withSuccessHandler(function(result) {
+      arbAllData = result;
+      arbPage = page;
+      renderARBalance(result, page);
+    })
+    .withFailureHandler(function(e) {
+      document.getElementById('arb-table').innerHTML = '<div class="empty">' + e.message + '</div>';
+    })
+    .getARBalance({ taxId: currentTaxId, dateFrom: dateFrom, dateTo: dateTo });
+}
+
+function clearARBalance() {
+  document.getElementById('search-arb').value = '';
+  document.getElementById('arb-date-from').value = '';
+  document.getElementById('arb-date-to').value = '';
+  document.getElementById('arb-table').innerHTML = '<div class="empty">เลือกช่วงวันที่แล้วกดค้นหา</div>';
+  document.getElementById('arb-stats').style.display = 'none';
+  document.getElementById('arb-stats2').style.display = 'none';
+  arbAllData = null;
+}
+
+function renderARBalance(result, page) {
+  if (!result.success) {
+    document.getElementById('arb-table').innerHTML = '<div class="empty">' + result.message + '</div>';
+    return;
+  }
+
+  // แสดง stats
+  if (result.stats) {
+var s = typeof result.stats === 'string' ? JSON.parse(result.stats) : result.stats;
+    document.getElementById('arb-total').textContent = fmt(s.ar_total);
+    document.getElementById('arb-paid').textContent = fmt(s.total_paid);
+    document.getElementById('arb-unpaid').textContent = fmt(s.unpaid);
+    document.getElementById('arb-remaining').textContent = fmt(s.ar_remaining);
+    document.getElementById('arb-cancel-total').textContent = fmt(s.cancel_total);
+    document.getElementById('arb-cancel-paid').textContent = fmt(s.cancel_paid);
+    document.getElementById('arb-cancel-unpaid').textContent = fmt(s.cancel_unpaid);
+    document.getElementById('arb-stats').style.display = 'grid';
+    document.getElementById('arb-stats2').style.display = 'grid';
+  }
+
+  // filter ค้นหา
+  var search = document.getElementById('search-arb').value.trim().toLowerCase();
+  var data = result.data;
+  if (search) {
+    data = data.filter(function(r) {
+      return (r.order_id||'').toLowerCase().includes(search);
+    });
+  }
+
+  if (!data || data.length === 0) {
+    document.getElementById('arb-table').innerHTML = '<div class="empty">ไม่พบข้อมูล</div>';
+    return;
+  }
+
+  var limit = parseInt(document.getElementById('arb-limit').value);
+  arbTotalPages = Math.ceil(data.length / limit);
+  var start = (page-1)*limit;
+  var pageData = data.slice(start, start+limit);
+  var startNo = start+1;
+
+  document.getElementById('arb-count').textContent = 'ทั้งหมด ' + data.length.toLocaleString() + ' รายการ';
+
+  var html = '<table><thead><tr>';
+  html += '<th>#</th><th>Order ID</th><th>Order Date</th><th>สถานะ</th><th>Cancellation Type</th>';
+  html += '<th class="num-cell">ลูกหนี้ระบบขาย</th><th>วันที่ชำระ</th>';
+  html += '<th class="num-cell">ยอดที่ชำระ</th><th class="num-cell">ผลต่าง</th><th>สถานะชำระ</th>';
+  html += '</tr></thead><tbody>';
+
+  pageData.forEach(function(r, i) {
+    var ct = r.cancellation_return_type || '';
+    var ctBadge = ct === 'Cancel' ? '<span class="badge badge-danger">ยกเลิก</span>'
+                : ct === 'Return/Refund' ? '<span class="badge badge-warning">คืนสินค้า</span>'
+                : ct ? '<span class="badge badge-secondary">'+ct+'</span>'
+                : '<span class="badge badge-success">ปกติ</span>';
+    var diff = parseFloat(r.diff) || 0;
+    var payBadge = r.payment_status === 'ชำระแล้ว' ? '<span class="badge badge-success">ชำระแล้ว</span>'
+                : r.payment_status === 'ชำระบางส่วน' ? '<span class="badge badge-warning">ชำระบางส่วน</span>'
+                : '<span class="badge badge-danger">ยังไม่ชำระ</span>';
+    var diffColor = diff === 0 ? 'var(--success)' : diff > 0 ? 'var(--danger)' : 'var(--info)';
+
+    html += '<tr>';
+    html += '<td class="row-no">'+(startNo+i)+'</td>';
+    html += '<td><span class="order-link" onclick="viewOrder(\''+r.order_id+'\')">'+r.order_id+'</span></td>';
+    html += '<td style="font-size:13px;color:var(--text2);">'+(r.order_date||'—')+'</td>';
+    html += '<td>'+getStatusBadge(r.order_status)+'</td>';
+    html += '<td>'+ctBadge+'</td>';
+    html += '<td class="num-cell num-gold">'+fmt(r.ar_amount)+'</td>';
+    html += '<td style="font-size:13px;color:var(--text2);">'+(r.settled_date||'—')+'</td>';
+    html += '<td class="num-cell num-pos">'+fmt(r.total_paid)+'</td>';
+    html += '<td class="num-cell" style="font-weight:600;color:'+diffColor+'">'+fmt(r.diff)+'</td>';
+    html += '<td>'+payBadge+'</td>';
+    html += '</tr>';
+  });
+  html += '</tbody></table>';
+  document.getElementById('arb-table').innerHTML = html;
+  renderARBPagination(data.length);
+}
+
+function renderARBPagination(totalCount) {
+  var limit = parseInt(document.getElementById('arb-limit').value);
+  var start = (arbPage-1)*limit+1, end = Math.min(arbPage*limit, totalCount);
+  var html = '<div class="page-info">แสดง '+start+'–'+end+' จาก '+totalCount.toLocaleString()+' รายการ</div><div class="page-btns">';
+  html += '<button onclick="arbPage=1;renderARBalance(arbAllData,1)" '+(arbPage===1?'disabled':'')+'>«</button>';
+  html += '<button onclick="arbPage--;renderARBalance(arbAllData,arbPage)" '+(arbPage===1?'disabled':'')+'>‹</button>';
+  var s=Math.max(1,arbPage-2),e=Math.min(arbTotalPages,s+4);
+  for(var i=s;i<=e;i++) html+='<button onclick="arbPage='+i+';renderARBalance(arbAllData,'+i+')" class="'+(i===arbPage?'active':'')+'">'+i+'</button>';
+  html += '<button onclick="arbPage++;renderARBalance(arbAllData,arbPage)" '+(arbPage===arbTotalPages?'disabled':'')+'>›</button>';
+  html += '<button onclick="arbPage=arbTotalPages;renderARBalance(arbAllData,arbTotalPages)" '+(arbPage===arbTotalPages?'disabled':'')+'>»</button></div>';
+  document.getElementById('arb-pagination').innerHTML = html;
+}
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text).then(function() {
+    alert('คัดลอกแล้ว: ' + text);
+  }).catch(function() {
+    prompt('Copy Order ID:', text);
+  });
+}
+function switchCompany() {
+  sessionStorage.removeItem('taxId');
+  sessionStorage.removeItem('companyName');
+  currentTaxId = null;
+  document.getElementById('app-sidebar').style.display = 'none';
+  document.getElementById('app-main').style.display = 'none';
+  document.getElementById('company-screen').style.display = 'flex';
+  google.script.run.withSuccessHandler(renderCompanyList).getCompanyList();
+}
+
+</script>
+</body>
+</html>
